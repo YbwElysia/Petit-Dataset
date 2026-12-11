@@ -1,0 +1,41 @@
+# Raw screen recordings & rendered preview videos (keep out of Git)
+*.mp4
+*.mkv
+*.mov
+*.avi
+*.webm
+*.flv
+boxed_10fps/
+
+# Large local image/frame dumps & dataset exports
+data/
+raw_videos/
+frames/
+images/
+exports/
+*.zip
+*.tar
+*.tar.gz
+*.7z
+
+# Model weights & checkpoints
+*.pt
+*.pth
+*.onnx
+*.engine
+*.safetensors
+
+# Python & tooling caches
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# OS & editor files
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

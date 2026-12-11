@@ -1,0 +1,104 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 220 220" width="220" height="220" role="img" aria-label="Petit Dataset Logo">
+  <defs>
+    <linearGradient id="bgGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#173840" />
+      <stop offset="55%" stop-color="#236665" />
+      <stop offset="100%" stop-color="#2f7d57" />
+    </linearGradient>
+    <radialGradient id="glowGrad" cx="50%" cy="42%" r="48%">
+      <stop offset="0%" stop-color="#f5d57a" stop-opacity="0.34" />
+      <stop offset="60%" stop-color="#4a9f76" stop-opacity="0.10" />
+      <stop offset="100%" stop-color="#173840" stop-opacity="0" />
+    </radialGradient>
+    <linearGradient id="planetGrad" x1="20%" y1="15%" x2="85%" y2="88%">
+      <stop offset="0%" stop-color="#f7df96" />
+      <stop offset="48%" stop-color="#d6a24a" />
+      <stop offset="100%" stop-color="#4a9f76" />
+    </linearGradient>
+    <linearGradient id="waveGrad1" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#237483" />
+      <stop offset="100%" stop-color="#3a9b8f" />
+    </linearGradient>
+    <linearGradient id="waveGrad2" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#2f7d57" />
+      <stop offset="100%" stop-color="#58b88c" />
+    </linearGradient>
+    <clipPath id="planetClip">
+      <circle cx="110" cy="100" r="46" />
+    </clipPath>
+  </defs>
+
+  <!-- Outer Rounded Card -->
+  <rect x="6" y="6" width="208" height="208" rx="44" fill="url(#bgGrad)" />
+  <rect x="6" y="6" width="208" height="208" rx="44" fill="url(#glowGrad)" />
+  <rect x="11" y="11" width="198" height="198" rx="40" fill="none" stroke="#f5d57a" stroke-opacity="0.28" stroke-width="1.5" />
+
+  <!-- Subtle Starfield -->
+  <g fill="#f7e3a8">
+    <circle cx="44" cy="46" r="2.2" opacity="0.85" />
+    <circle cx="176" cy="52" r="2.0" opacity="0.8" />
+    <circle cx="168" cy="144" r="1.8" opacity="0.65" />
+    <circle cx="48" cy="142" r="1.6" opacity="0.6" />
+    <circle cx="66" cy="36" r="1.3" opacity="0.55" />
+    <circle cx="152" cy="36" r="1.5" opacity="0.6" />
+    <!-- 4-point sparkles -->
+    <path d="M172 34 L174 40 L180 42 L174 44 L172 50 L170 44 L164 42 L170 40 Z" opacity="0.92" />
+    <path d="M46 72 L47.4 76 L51.4 77.4 L47.4 78.8 L46 82.8 L44.6 78.8 L40.6 77.4 L44.6 76 Z" opacity="0.82" />
+  </g>
+
+  <!-- Computer Vision Detection Bounding Box Brackets -->
+  <g fill="none" stroke="#f3cc6d" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round" opacity="0.95">
+    <!-- Top-Left -->
+    <path d="M40 66 L40 44 Q40 40 44 40 L66 40" />
+    <!-- Top-Right -->
+    <path d="M154 40 L176 40 Q180 40 180 44 L180 66" />
+    <!-- Bottom-Left -->
+    <path d="M40 134 L40 156 Q40 160 44 160 L66 160" />
+    <!-- Bottom-Right -->
+    <path d="M154 160 L176 160 Q180 160 180 156 L180 134" />
+  </g>
+
+  <!-- Subtle Dashed Detection Frame -->
+  <rect x="40" y="40" width="140" height="120" rx="4" fill="none" stroke="#f3cc6d" stroke-opacity="0.22" stroke-width="1.2" stroke-dasharray="5 5" />
+
+  <!-- Small Confidence Tag on Detection Box -->
+  <g>
+    <rect x="44" y="29" width="54" height="16" rx="5" fill="#d6a24a" />
+    <text x="71" y="40.5" text-anchor="middle" fill="#14282b" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="9.2" font-weight="700" letter-spacing="0.3">PETIT 0.99</text>
+  </g>
+
+  <!-- Orbital Ring Back -->
+  <ellipse cx="110" cy="103" rx="64" ry="18" transform="rotate(-14 110 103)" fill="none" stroke="#f5d57a" stroke-opacity="0.38" stroke-width="2.4" />
+
+  <!-- Central Petit Planet + Coastal Waves -->
+  <circle cx="110" cy="100" r="46" fill="url(#planetGrad)" />
+
+  <g clip-path="url(#planetClip)">
+    <!-- Sky Glow Inside Planet -->
+    <circle cx="94" cy="76" r="18" fill="#fff3c4" opacity="0.45" />
+    <!-- Coastal Hills / Reef Silhouette -->
+    <path d="M58 108 Q82 88 106 102 Q132 88 162 106 L162 150 L58 150 Z" fill="#2f7d57" opacity="0.88" />
+    <!-- Ocean Wave 1 -->
+    <path d="M58 114 Q84 102 110 114 Q136 126 162 112 L162 152 L58 152 Z" fill="url(#waveGrad1)" />
+    <!-- Ocean Wave 2 -->
+    <path d="M58 126 Q86 116 112 126 Q138 136 162 124 L162 152 L58 152 Z" fill="url(#waveGrad2)" opacity="0.92" />
+    <!-- Wave Foam Highlight -->
+    <path d="M68 116 Q88 109 108 117 Q128 125 148 116" fill="none" stroke="#e9fbf5" stroke-opacity="0.65" stroke-width="2" stroke-linecap="round" />
+    <!-- Minimal Cute Shell Accent on Shore -->
+    <path d="M110 85 C103 85 98 90 98 96 C98 100 102 103 106 104 L114 104 C118 103 122 100 122 96 C122 90 117 85 110 85 Z" fill="#fff7e2" opacity="0.92" />
+    <path d="M110 86 L110 103 M105 88 L108 103 M115 88 L112 103" stroke="#d6a24a" stroke-width="1.3" stroke-linecap="round" opacity="0.7" />
+  </g>
+
+  <!-- Planet Rim -->
+  <circle cx="110" cy="100" r="46" fill="none" stroke="#fff2c6" stroke-opacity="0.55" stroke-width="2" />
+
+  <!-- Orbital Ring Front Arc -->
+  <path d="M49 116 A64 18 -14 0 0 172 88" fill="none" stroke="#f7df96" stroke-width="2.6" stroke-linecap="round" opacity="0.88" />
+
+  <!-- Orbiting Data Node Dot -->
+  <circle cx="155" cy="95" r="4.2" fill="#fff4cf" stroke="#2f7d57" stroke-width="1.5" />
+
+  <!-- Bottom Label Pill -->
+  <rect x="64" y="175" width="92" height="22" rx="11" fill="#10272c" fill-opacity="0.72" stroke="#4a9f76" stroke-opacity="0.65" stroke-width="1.2" />
+  <text x="110" y="189.5" text-anchor="middle" fill="#eef9f3" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="10.5" font-weight="700" letter-spacing="1.4">DATASET</text>
+</svg>
