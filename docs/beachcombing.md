@@ -25,9 +25,9 @@
 
 ## 2. Dataset Statistics & Distribution Analysis
 
-![Dataset Statistics](../assets/beachcombing/fig1_dataset_statistics.png)
+![Class Distribution](../assets/beachcombing/fig_class_distribution.png)
 
-*Figure 2. (a) Per-class instance counts across the 12 marine species/posture categories stratified by lighting condition (`Reef Rock`, 51,065 boxes / 64.1%, omitted to preserve species scale). (b) Video-level zero-leakage frame distributions for the evaluation (`eval_70_15_15`) and full-training (`full_90_10`) splits. (c) Frame-level scene composition retaining all natural background negatives.*
+*Figure 2. Per-class instance distribution across all annotated categories on a logarithmic scale, stratified by lighting condition (Night: 39 videos vs. Day: 39 videos). Total counts (Night + Day) are annotated above each class pair; `Unknown` (ID 11, reserved slot) has 0 instances.*
 
 ### Key Observations
 
@@ -75,10 +75,6 @@
 ## 3. Detection Benchmark & Error Analysis
 
 All baselines are trained on an NVIDIA RTX 5090 under a unified protocol: full natural frame distribution (all empty negatives retained), `cls=1.0`, `epochs=50`, `patience=15`, `cos_lr=True`, `close_mosaic=10`, `amp=True`, `seed=42`.
-
-![Benchmark Overview](../assets/beachcombing/fig2_benchmark.png)
-
-*Figure 3. (a) Validation and unseen-video test mAP (%) across completed architectures and splits (4/8 completed). (b) Per-class Test AP@50 (%) of the strongest evaluation model on 12 unseen test videos (8,204 frames).*
 
 ### Quantitative Results (`4/8` Completed)
 
