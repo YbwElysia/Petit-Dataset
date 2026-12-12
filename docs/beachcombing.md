@@ -129,17 +129,6 @@ All baselines are trained on an NVIDIA RTX 5090 under a unified protocol: full n
 | 2 | `Hermit Crab` | 43.2 | 47.7 | **32.9** | 11.8 |
 | — | **All Active Classes (Mean)** | **72.1** | **61.4** | **62.7** | **30.9** |
 
-### Optical Flow Temporal Ablation (`eval_yolo11s_960` on 12 Unseen Test Videos)
-
-| Method | Test mAP@50 (%) | Δ AP@50 | Test mAP@50:95 (%) | Δ AP@50:95 | Extra Latency |
-| --- | ---: | ---: | ---: | ---: | ---: |
-| `eval_yolo11s_960` (RGB Single-Frame, 960×960) | **58.98** | — | **28.99** | — | — |
-| + Local DIS Optical Flow Box Propagation (`t-1 → t`, 480×270) | **58.19** | -0.79 | **28.77** | -0.22 | +4.3 ms (CPU) |
-| + Causal Ego-Flow Temporal EMA (`t-1 → t`, Real-Time) | **59.01** | +0.03 | **28.96** | -0.03 | +2.8 ms (CPU) |
-| + Bidirectional Ego-Flow EMA (`t-1 ↔ t+1`, Offline) | **57.97** | -1.01 | **28.76** | -0.23 | +2.8 ms (offline) |
-
-*Key finding (hyperparameters tuned strictly on `eval_val`, evaluated untouched on 12 unseen `eval_test` videos under uniform square `960×960` inference):* Naive local DIS optical-flow box propagation degrades Test mAP@50 by **−0.79 pp** (notably **−2.34 pp** on `Fish Shadow`) because moving water caustics corrupt local flow vectors and propagated phantom boxes introduce high-confidence false positives. Replacing local patch flow with **global ego-motion DIS flow (`320×180`, +2.8 ms CPU) + causal EMA rescoring** eliminates water-drift degradation and yields consistent gains on small/partially occluded species (`Hermit Crab` +0.94 pp, `Spiny Lobster` +0.70 pp, `Urchin / Sea Pineapple` +0.68 pp, `Clawed Lobster` +0.40 pp; Val mAP@50:95 +0.31 pp, overall Test mAP@50 +0.03 pp), while revealing that inference-only temporal rescoring cannot exceed the single-frame RGB recall ceiling.
-
 ### Single-Class Specialist Ablation (`Fish Shadow` on 12 Unseen Test Videos)
 
 | Model | Training Scope | Test P (%) | Test R (%) | **Test AP@50 (%)** | **Test AP@50:95 (%)** | CPU ONNX (1080p) | Weights |
