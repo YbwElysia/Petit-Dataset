@@ -6,13 +6,12 @@
 
 **A Visual Perception & Temporal Detection Benchmark Suite for *Petit Planet***
 
-[![Benchmark](https://img.shields.io/badge/benchmark-Models%206%2F8-2c5f7c)](docs/beachcombing.md)
-[![Game](https://img.shields.io/badge/game-Petit%20Planet-d6a24a)](#benchmark-branches)
-[![Scale](https://img.shields.io/badge/beachcombing-78%20Videos%20%7C%2038%2C467%20GT%20Frames-3d8b7d)](docs/beachcombing.md)
-[![Companion](https://img.shields.io/badge/ecosystem-MaaPetit-4c8bf5)](https://github.com/architect9331/MaaPetit)
-[![License](https://img.shields.io/badge/usage-Non--Commercial%20Research-55606b)](#copyright--compliance)
+[![Sub-Datasets](https://img.shields.io/badge/sub--datasets-1%20Released%20%7C%20Expanding-3d8b7d)](#benchmark-branches)
+[![Game](https://img.shields.io/badge/game-Petit%20Planet-d6a24a)](#overview)
+[![Ecosystem](https://img.shields.io/badge/ecosystem-MaaPetit-4c8bf5)](https://github.com/architect9331/MaaPetit)
+[![Usage](https://img.shields.io/badge/usage-Non--Commercial%20Research-55606b)](#copyright--compliance)
 
-[Branches](#benchmark-branches) · [Beachcombing Report](docs/beachcombing.md) · [Download](#dataset-download) · [Quick Start](#quick-start) · [Compliance](#copyright--compliance)
+[Branches](#benchmark-branches) · [Download](#dataset-download) · [Quick Start](#quick-start) · [Structure](#repository-structure) · [Compliance](#copyright--compliance)
 
 </div>
 
