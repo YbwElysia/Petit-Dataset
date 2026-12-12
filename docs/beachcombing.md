@@ -84,7 +84,7 @@
 
 All baselines are trained on an NVIDIA RTX 5090 under a unified protocol: full natural frame distribution (all empty negatives retained), `cls=1.0`, `epochs=50`, `patience=15`, `cos_lr=True`, `close_mosaic=10`, `amp=True`, `seed=42`.
 
-### Quantitative Results (`4/8` Completed)
+### Quantitative Results (`5/8` Completed)
 
 | Model | Split | Arch | Input | Status | Val P / R (%) | Val mAP@50 | Val mAP@50:95 | **Test mAP@50** | **Test mAP@50:95** | Latency (5090) | Weights |
 | --- | --- | --- | ---: | --- | ---: | ---: | ---: | ---: | ---: | ---: | :---: |
@@ -92,14 +92,14 @@ All baselines are trained on an NVIDIA RTX 5090 under a unified protocol: full n
 | `eval_yolo11n_640` | `eval_70_15_15` | YOLO11n | 640 | Done (24.6m) | 59.4 / 57.9 | 56.6 | 28.2 | **51.0** | **25.4** | 0.34 ms | [PT](../models/weights/eval_yolo11n_640.pt) · [ONNX](../models/onnx/eval_yolo11n_640.onnx) |
 | `full_yolov8n_640` | `full_90_10` | YOLOv8n | 640 | Done (41.7m) | 62.1 / 58.3 | 58.4 | 32.0 | — | — | 0.21 ms | [PT](../models/weights/full_yolov8n_640.pt) · [ONNX](../models/onnx/full_yolov8n_640.onnx) |
 | `full_yolo11n_640` | `full_90_10` | YOLO11n | 640 | Done (45.8m) | 65.7 / 58.9 | 60.3 | 31.5 | — | — | 0.42 ms | [PT](../models/weights/full_yolo11n_640.pt) · [ONNX](../models/onnx/full_yolo11n_640.onnx) |
-| `eval_yolov8n_960` | `eval_70_15_15` | YOLOv8n | 960 | Training / Queued | — | — | — | — | — | — | — |
+| `eval_yolov8n_960` | `eval_70_15_15` | YOLOv8n | 960 | Done (49.9m) | 65.1 / 59.5 | 59.9 | 30.3 | **60.4** | **30.9** | 0.76 ms | [PT](../models/weights/eval_yolov8n_960.pt) · [ONNX](../models/onnx/eval_yolov8n_960.onnx) |
 | `full_yolov8n_960` | `full_90_10` | YOLOv8n | 960 | Training / Queued | — | — | — | — | — | — | — |
 | `eval_yolo11s_960` | `eval_70_15_15` | YOLO11s | 960 | Training / Queued | — | — | — | — | — | — | — |
 | `full_yolo11s_960` | `full_90_10` | YOLO11s | 960 | Training / Queued | — | — | — | — | — | — | — |
 
 ### Benchmark Analysis
 
-- **Generalization Under Video-Level Shift**: `eval_yolov8n_640` achieves **53.0% Test mAP@50** (**25.9% mAP@50:95**) across 12 unseen coastal videos, trailing its validation score (57.9%) by 4.8 pp. This non-trivial val–test gap highlights genuine scene-level diversity (lighting, shoreline geometry, and camera distance) preserved by video-stratified splitting.
+- **Generalization Under Video-Level Shift**: `eval_yolov8n_960` achieves **60.4% Test mAP@50** (**30.9% mAP@50:95**) across 12 unseen coastal videos, trailing its validation score (59.9%) by -0.5 pp. This non-trivial val–test gap highlights genuine scene-level diversity (lighting, shoreline geometry, and camera distance) preserved by video-stratified splitting.
 - **High Discriminability on Salient & Interactive Classes**: Structural landmarks (`Reef Rock`: >92% AP@50) and distinct high-contrast species/postures (`Clawed Lobster (Raised)`, `Clawed Lobster (Front)`, `Langoustine`, `Fish Shadow`) consistently exceed **70% Test AP@50** even at 640 px.
 - **Primary Failure Modes (Small Scale & Pose Confusion)**: Performance degrades sharply on tiny, low-contrast shoreline targets (`Hermit Crab`, `Shrimp`, `Shell`) and scarce pose variants (`Langoustine (Front)`). Downscaling `1920×1080` frames to `640 px` compresses distant targets to <15 px, motivating our ongoing `960 px` and `YOLO11s` evaluation runs.
 - **Full-Data Scaling (`full_90_10`)**: Expanding training coverage from 54 to 70 videos raises validation accuracy to **60.3% mAP@50** (`full_yolo11n_640`), making `full_*` weights recommended for downstream real-time deployment.
@@ -107,22 +107,22 @@ All baselines are trained on an NVIDIA RTX 5090 under a unified protocol: full n
 <details>
 <summary><strong>Per-Class Test AP@50 (%) Comparison Across Evaluation Models</strong></summary>
 
-| Class | `eval_yolov8n_640` | `eval_yolo11n_640` |
-| --- | ---: | ---: |
-| `Shrimp` | 35.3 | 34.3 |
-| `Crab` | 53.4 | 51.0 |
-| `Hermit Crab` | 18.6 | 19.1 |
-| `Urchin / Sea Pineapple` | 53.6 | 52.2 |
-| `Shell` | 37.8 | 28.2 |
-| `Langoustine` | 71.7 | 69.3 |
-| `Langoustine (Front)` | 18.7 | 24.1 |
-| `Clawed Lobster` | 16.6 | 43.5 |
-| `Clawed Lobster (Front)` | 82.8 | 68.3 |
-| `Clawed Lobster (Raised)` | 86.7 | 67.1 |
-| `Spiny Lobster` | 51.2 | 41.2 |
-| `Fish Shadow` | 70.5 | 70.6 |
-| `Reef Rock` | 92.6 | 93.8 |
-| **Overall mAP@50** | **53.0** | **51.0** |
+| Class | `eval_yolov8n_640` | `eval_yolo11n_640` | `eval_yolov8n_960` |
+| --- | ---: | ---: | ---: |
+| `Shrimp` | 35.3 | 34.3 | 36.9 |
+| `Crab` | 53.4 | 51.0 | 60.0 |
+| `Hermit Crab` | 18.6 | 19.1 | 34.3 |
+| `Urchin / Sea Pineapple` | 53.6 | 52.2 | 66.4 |
+| `Shell` | 37.8 | 28.2 | 50.1 |
+| `Langoustine` | 71.7 | 69.3 | 81.4 |
+| `Langoustine (Front)` | 18.7 | 24.1 | 35.6 |
+| `Clawed Lobster` | 16.6 | 43.5 | 47.5 |
+| `Clawed Lobster (Front)` | 82.8 | 68.3 | 73.3 |
+| `Clawed Lobster (Raised)` | 86.7 | 67.1 | 85.3 |
+| `Spiny Lobster` | 51.2 | 41.2 | 49.0 |
+| `Fish Shadow` | 70.5 | 70.6 | 72.0 |
+| `Reef Rock` | 92.6 | 93.8 | 93.7 |
+| **Overall mAP@50** | **53.0** | **51.0** | **60.4** |
 
 </details>
 

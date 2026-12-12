@@ -6,7 +6,7 @@
 
 **A Visual Perception & Temporal Detection Benchmark Suite for *Petit Planet***
 
-[![Benchmark](https://img.shields.io/badge/benchmark-Models%204%2F8-2c5f7c)](docs/beachcombing.md)
+[![Benchmark](https://img.shields.io/badge/benchmark-Models%205%2F8-2c5f7c)](docs/beachcombing.md)
 [![Game](https://img.shields.io/badge/game-Petit%20Planet-d6a24a)](#benchmark-branches)
 [![Scale](https://img.shields.io/badge/beachcombing-78%20Videos%20%7C%2038%2C467%20GT%20Frames-3d8b7d)](docs/beachcombing.md)
 [![Companion](https://img.shields.io/badge/ecosystem-MaaPetit-4c8bf5)](https://github.com/architect9331/MaaPetit)
@@ -24,7 +24,7 @@
 
 | Branch | Task | Scale | Best Baseline | Details |
 | --- | --- | --- | --- | --- |
-| **Beachcombing** | Fine-grained marine species & posture detection | 78 videos (39N+39D) · 38,467 GT frames · 79,670 boxes · 15 IDs | `eval_yolov8n_640` (53.0% Test mAP@50) | **[Full Report & Charts →](docs/beachcombing.md)** |
+| **Beachcombing** | Fine-grained marine species & posture detection | 78 videos (39N+39D) · 38,467 GT frames · 79,670 boxes · 15 IDs | `eval_yolov8n_960` (60.4% Test mAP@50) | **[Full Report & Charts →](docs/beachcombing.md)** |
 | *Future Branches* | Fishing / Foraging / UI perception | Planned | - | *Contributions welcome* |
 
 ## Dataset Download
