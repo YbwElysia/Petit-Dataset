@@ -27,7 +27,7 @@
 
 ![Class Distribution](../assets/beachcombing/fig_class_distribution.png)
 
-*Figure 2. Per-class instance distribution across all annotated categories on a logarithmic scale, stratified by lighting condition (Night: 39 videos vs. Day: 39 videos). Total counts (Night + Day) are annotated above each class pair; `Unknown` (ID 11, reserved slot) has 0 instances.*
+*Figure 2. Per-class instance distribution across all annotated categories ordered left-to-right (broken linear y-axis to preserve scale across `Reef Rock` and marine species). Each class is rendered in a distinct pastel gradient hue; solid bottom segments denote Day instances (39 videos) and hatched top segments denote Night instances (39 videos). `Unknown` (ID 11, reserved slot) has 0 instances.*
 
 ### Key Observations
 
