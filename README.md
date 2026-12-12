@@ -23,7 +23,7 @@
 
 | Branch | Task | Scale | Best Baseline | Details |
 | --- | --- | --- | --- | --- |
-| **Beachcombing** | Fine-grained marine species & posture detection | 78 videos (39N+39D) · 38,467 GT frames · 79,670 boxes · 15 IDs | `eval_yolov8n_960` (60.4% Test mAP@50) | **[Full Report & Charts →](docs/beachcombing.md)** |
+| **Beachcombing** | Fine-grained marine species & posture detection | 78 videos (39N+39D) · 38,467 GT frames · 79,670 boxes · 15 IDs | `eval_yolo11s_960` (62.7% Test mAP@50) | **[Full Report & Charts →](docs/beachcombing.md)** |
 | *Future Branches* | Fishing / Foraging / UI perception | Planned | - | *Contributions welcome* |
 
 ## Dataset Download
