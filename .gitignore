@@ -5,25 +5,39 @@
 *.avi
 *.webm
 *.flv
+origin-data/
 boxed_10fps/
 
-# Large local image/frame dumps & dataset exports
+# Large local image/frame dumps & 38k raw per-frame labels (hosted on Baidu Netdisk PetitBench)
 data/
 raw_videos/
 frames/
 images/
+10fps_dataset/images/
+10fps_dataset/labels/
 exports/
+*.cache
 *.zip
 *.tar
 *.tar.gz
 *.7z
 
-# Model weights & checkpoints
+# Model weights & checkpoints (track only curated final weights in models/weights/*.pt)
 *.pt
 *.pth
 *.onnx
 *.engine
 *.safetensors
+!models/weights/*.pt
+models/pretrained/
+models/weights_4060_25ep_archive/
+models/*/weights/
+models/*_eval_val/
+models/*_eval_test/
+models/*/train_batch*.jpg
+models/*/val_batch*.jpg
+models/*/labels.jpg
+models/*/labels_correlogram.jpg
 
 # Python & tooling caches
 __pycache__/

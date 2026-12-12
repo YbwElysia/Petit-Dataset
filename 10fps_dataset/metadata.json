@@ -1,0 +1,1527 @@
+{
+  "name": "Petit-Dataset (10fps_dataset)",
+  "num_videos": 78,
+  "num_night_videos": 39,
+  "num_day_videos": 39,
+  "total_frames": 38467,
+  "total_boxes": 79670,
+  "resolution": [
+    1920,
+    1080
+  ],
+  "fps": 10,
+  "uid_erased": true,
+  "classes": [
+    "虾",
+    "蟹",
+    "寄居蟹",
+    "海胆",
+    "贝壳",
+    "海螯虾",
+    "海螯虾正面",
+    "螯龙虾",
+    "螯龙虾正面",
+    "螯龙虾举钳",
+    "龙虾",
+    "未知",
+    "其他",
+    "鱼影",
+    "礁岩"
+  ],
+  "class_counts": {
+    "虾": 2162,
+    "蟹": 5777,
+    "寄居蟹": 1533,
+    "海胆": 3988,
+    "贝壳": 1494,
+    "海螯虾": 2128,
+    "海螯虾正面": 632,
+    "螯龙虾": 1473,
+    "螯龙虾正面": 1453,
+    "螯龙虾举钳": 868,
+    "龙虾": 3334,
+    "未知": 0,
+    "其他": 12,
+    "鱼影": 3751,
+    "礁岩": 51065
+  },
+  "videos": [
+    {
+      "video_id": 1,
+      "seq": "2026-12-08_19-45-59",
+      "folder": "01-2026-12-08_19-45-59",
+      "origin_video": "origin-data/01-2026-12-08_19-45-59.mp4",
+      "time_of_day": "night",
+      "frames": 549,
+      "creature_frames": 308,
+      "rock_only_frames": 196,
+      "empty_frames": 45,
+      "total_boxes": 1007,
+      "class_counts": {
+        "蟹": 236,
+        "海胆": 51,
+        "螯龙虾": 33,
+        "螯龙虾正面": 86,
+        "螯龙虾举钳": 68,
+        "礁岩": 533
+      }
+    },
+    {
+      "video_id": 2,
+      "seq": "2026-12-08_19-51-14",
+      "folder": "02-2026-12-08_19-51-14",
+      "origin_video": "origin-data/02-2026-12-08_19-51-14.mp4",
+      "time_of_day": "night",
+      "frames": 1481,
+      "creature_frames": 725,
+      "rock_only_frames": 662,
+      "empty_frames": 94,
+      "total_boxes": 3307,
+      "class_counts": {
+        "蟹": 437,
+        "寄居蟹": 75,
+        "海胆": 142,
+        "海螯虾": 156,
+        "海螯虾正面": 40,
+        "螯龙虾正面": 145,
+        "螯龙虾举钳": 73,
+        "龙虾": 70,
+        "鱼影": 38,
+        "礁岩": 2131
+      }
+    },
+    {
+      "video_id": 3,
+      "seq": "2026-12-08_19-53-52",
+      "folder": "03-2026-12-08_19-53-52",
+      "origin_video": "origin-data/03-2026-12-08_19-53-52.mp4",
+      "time_of_day": "night",
+      "frames": 2588,
+      "creature_frames": 615,
+      "rock_only_frames": 1316,
+      "empty_frames": 657,
+      "total_boxes": 4260,
+      "class_counts": {
+        "虾": 57,
+        "蟹": 227,
+        "海胆": 36,
+        "贝壳": 49,
+        "海螯虾": 75,
+        "海螯虾正面": 10,
+        "龙虾": 1,
+        "鱼影": 268,
+        "礁岩": 3537
+      }
+    },
+    {
+      "video_id": 4,
+      "seq": "2026-12-08_20-24-19",
+      "folder": "04-2026-12-08_20-24-19",
+      "origin_video": "origin-data/04-2026-12-08_20-24-19.mp4",
+      "time_of_day": "night",
+      "frames": 362,
+      "creature_frames": 121,
+      "rock_only_frames": 189,
+      "empty_frames": 52,
+      "total_boxes": 692,
+      "class_counts": {
+        "虾": 67,
+        "蟹": 23,
+        "鱼影": 34,
+        "礁岩": 568
+      }
+    },
+    {
+      "video_id": 5,
+      "seq": "2026-12-08_20-25-15",
+      "folder": "05-2026-12-08_20-25-15",
+      "origin_video": "origin-data/05-2026-12-08_20-25-15.mp4",
+      "time_of_day": "night",
+      "frames": 311,
+      "creature_frames": 91,
+      "rock_only_frames": 200,
+      "empty_frames": 20,
+      "total_boxes": 645,
+      "class_counts": {
+        "蟹": 87,
+        "鱼影": 5,
+        "礁岩": 553
+      }
+    },
+    {
+      "video_id": 6,
+      "seq": "2026-12-08_20-25-48",
+      "folder": "06-2026-12-08_20-25-48",
+      "origin_video": "origin-data/06-2026-12-08_20-25-48.mp4",
+      "time_of_day": "night",
+      "frames": 535,
+      "creature_frames": 225,
+      "rock_only_frames": 265,
+      "empty_frames": 45,
+      "total_boxes": 1188,
+      "class_counts": {
+        "虾": 43,
+        "蟹": 33,
+        "海胆": 12,
+        "龙虾": 101,
+        "其他": 7,
+        "鱼影": 45,
+        "礁岩": 947
+      }
+    },
+    {
+      "video_id": 7,
+      "seq": "2026-12-08_20-26-42",
+      "folder": "07-2026-12-08_20-26-42",
+      "origin_video": "origin-data/07-2026-12-08_20-26-42.mp4",
+      "time_of_day": "night",
+      "frames": 375,
+      "creature_frames": 214,
+      "rock_only_frames": 54,
+      "empty_frames": 107,
+      "total_boxes": 642,
+      "class_counts": {
+        "蟹": 112,
+        "寄居蟹": 26,
+        "贝壳": 49,
+        "鱼影": 87,
+        "礁岩": 368
+      }
+    },
+    {
+      "video_id": 8,
+      "seq": "2026-12-08_20-27-27",
+      "folder": "08-2026-12-08_20-27-27",
+      "origin_video": "origin-data/08-2026-12-08_20-27-27.mp4",
+      "time_of_day": "night",
+      "frames": 548,
+      "creature_frames": 227,
+      "rock_only_frames": 202,
+      "empty_frames": 119,
+      "total_boxes": 972,
+      "class_counts": {
+        "虾": 67,
+        "蟹": 52,
+        "寄居蟹": 58,
+        "贝壳": 36,
+        "鱼影": 88,
+        "礁岩": 671
+      }
+    },
+    {
+      "video_id": 9,
+      "seq": "2026-12-08_20-28-23",
+      "folder": "09-2026-12-08_20-28-23",
+      "origin_video": "origin-data/09-2026-12-08_20-28-23.mp4",
+      "time_of_day": "night",
+      "frames": 303,
+      "creature_frames": 78,
+      "rock_only_frames": 175,
+      "empty_frames": 50,
+      "total_boxes": 515,
+      "class_counts": {
+        "蟹": 1,
+        "贝壳": 50,
+        "鱼影": 27,
+        "礁岩": 437
+      }
+    },
+    {
+      "video_id": 10,
+      "seq": "2026-12-08_20-34-44",
+      "folder": "10-2026-12-08_20-34-44",
+      "origin_video": "origin-data/10-2026-12-08_20-34-44.mp4",
+      "time_of_day": "night",
+      "frames": 455,
+      "creature_frames": 331,
+      "rock_only_frames": 124,
+      "empty_frames": 0,
+      "total_boxes": 865,
+      "class_counts": {
+        "海胆": 62,
+        "龙虾": 251,
+        "鱼影": 39,
+        "礁岩": 513
+      }
+    },
+    {
+      "video_id": 11,
+      "seq": "2026-12-08_20-35-47",
+      "folder": "11-2026-12-08_20-35-47",
+      "origin_video": "origin-data/11-2026-12-08_20-35-47.mp4",
+      "time_of_day": "night",
+      "frames": 466,
+      "creature_frames": 286,
+      "rock_only_frames": 180,
+      "empty_frames": 0,
+      "total_boxes": 1165,
+      "class_counts": {
+        "蟹": 62,
+        "螯龙虾": 101,
+        "螯龙虾正面": 73,
+        "螯龙虾举钳": 49,
+        "鱼影": 1,
+        "礁岩": 879
+      }
+    },
+    {
+      "video_id": 12,
+      "seq": "2026-12-08_20-36-36",
+      "folder": "12-2026-12-08_20-36-36",
+      "origin_video": "origin-data/12-2026-12-08_20-36-36.mp4",
+      "time_of_day": "night",
+      "frames": 720,
+      "creature_frames": 145,
+      "rock_only_frames": 478,
+      "empty_frames": 97,
+      "total_boxes": 1401,
+      "class_counts": {
+        "虾": 19,
+        "蟹": 57,
+        "海胆": 43,
+        "螯龙虾": 2,
+        "螯龙虾正面": 1,
+        "鱼影": 30,
+        "礁岩": 1249
+      }
+    },
+    {
+      "video_id": 13,
+      "seq": "2026-12-08_20-39-13",
+      "folder": "13-2026-12-08_20-39-13",
+      "origin_video": "origin-data/13-2026-12-08_20-39-13.mp4",
+      "time_of_day": "night",
+      "frames": 512,
+      "creature_frames": 461,
+      "rock_only_frames": 51,
+      "empty_frames": 0,
+      "total_boxes": 1393,
+      "class_counts": {
+        "螯龙虾": 196,
+        "螯龙虾正面": 181,
+        "螯龙虾举钳": 71,
+        "鱼影": 35,
+        "礁岩": 910
+      }
+    },
+    {
+      "video_id": 14,
+      "seq": "2026-12-08_20-41-27",
+      "folder": "14-2026-12-08_20-41-27",
+      "origin_video": "origin-data/14-2026-12-08_20-41-27.mp4",
+      "time_of_day": "night",
+      "frames": 540,
+      "creature_frames": 461,
+      "rock_only_frames": 79,
+      "empty_frames": 0,
+      "total_boxes": 1442,
+      "class_counts": {
+        "蟹": 60,
+        "贝壳": 170,
+        "螯龙虾": 70,
+        "螯龙虾正面": 84,
+        "螯龙虾举钳": 89,
+        "鱼影": 14,
+        "礁岩": 955
+      }
+    },
+    {
+      "video_id": 15,
+      "seq": "2026-12-08_20-58-22",
+      "folder": "15-2026-12-08_20-58-22",
+      "origin_video": "origin-data/15-2026-12-08_20-58-22.mp4",
+      "time_of_day": "night",
+      "frames": 302,
+      "creature_frames": 159,
+      "rock_only_frames": 113,
+      "empty_frames": 30,
+      "total_boxes": 640,
+      "class_counts": {
+        "龙虾": 154,
+        "鱼影": 5,
+        "礁岩": 481
+      }
+    },
+    {
+      "video_id": 16,
+      "seq": "2026-12-08_20-59-07",
+      "folder": "16-2026-12-08_20-59-07",
+      "origin_video": "origin-data/16-2026-12-08_20-59-07.mp4",
+      "time_of_day": "night",
+      "frames": 128,
+      "creature_frames": 116,
+      "rock_only_frames": 12,
+      "empty_frames": 0,
+      "total_boxes": 408,
+      "class_counts": {
+        "蟹": 41,
+        "寄居蟹": 107,
+        "礁岩": 260
+      }
+    },
+    {
+      "video_id": 17,
+      "seq": "2026-12-08_20-59-57",
+      "folder": "17-2026-12-08_20-59-57",
+      "origin_video": "origin-data/17-2026-12-08_20-59-57.mp4",
+      "time_of_day": "night",
+      "frames": 1195,
+      "creature_frames": 985,
+      "rock_only_frames": 197,
+      "empty_frames": 13,
+      "total_boxes": 3631,
+      "class_counts": {
+        "虾": 117,
+        "蟹": 37,
+        "寄居蟹": 49,
+        "海胆": 98,
+        "螯龙虾": 545,
+        "螯龙虾正面": 188,
+        "螯龙虾举钳": 90,
+        "龙虾": 134,
+        "鱼影": 20,
+        "礁岩": 2353
+      }
+    },
+    {
+      "video_id": 18,
+      "seq": "2026-12-08_21-02-51",
+      "folder": "18-2026-12-08_21-02-51",
+      "origin_video": "origin-data/18-2026-12-08_21-02-51.mp4",
+      "time_of_day": "night",
+      "frames": 140,
+      "creature_frames": 89,
+      "rock_only_frames": 0,
+      "empty_frames": 51,
+      "total_boxes": 156,
+      "class_counts": {
+        "贝壳": 112,
+        "鱼影": 44
+      }
+    },
+    {
+      "video_id": 19,
+      "seq": "2026-12-08_21-03-19",
+      "folder": "19-2026-12-08_21-03-19",
+      "origin_video": "origin-data/19-2026-12-08_21-03-19.mp4",
+      "time_of_day": "night",
+      "frames": 169,
+      "creature_frames": 95,
+      "rock_only_frames": 60,
+      "empty_frames": 14,
+      "total_boxes": 314,
+      "class_counts": {
+        "蟹": 110,
+        "鱼影": 13,
+        "礁岩": 191
+      }
+    },
+    {
+      "video_id": 20,
+      "seq": "2026-12-08_21-04-06",
+      "folder": "20-2026-12-08_21-04-06",
+      "origin_video": "origin-data/20-2026-12-08_21-04-06.mp4",
+      "time_of_day": "night",
+      "frames": 415,
+      "creature_frames": 140,
+      "rock_only_frames": 179,
+      "empty_frames": 96,
+      "total_boxes": 595,
+      "class_counts": {
+        "蟹": 35,
+        "贝壳": 104,
+        "龙虾": 1,
+        "礁岩": 455
+      }
+    },
+    {
+      "video_id": 21,
+      "seq": "2026-12-08_21-06-09",
+      "folder": "21-2026-12-08_21-06-09",
+      "origin_video": "origin-data/21-2026-12-08_21-06-09.mp4",
+      "time_of_day": "night",
+      "frames": 235,
+      "creature_frames": 83,
+      "rock_only_frames": 110,
+      "empty_frames": 42,
+      "total_boxes": 502,
+      "class_counts": {
+        "蟹": 44,
+        "螯龙虾": 19,
+        "鱼影": 31,
+        "礁岩": 408
+      }
+    },
+    {
+      "video_id": 22,
+      "seq": "2026-12-08_21-07-39",
+      "folder": "22-2026-12-08_21-07-39",
+      "origin_video": "origin-data/22-2026-12-08_21-07-39.mp4",
+      "time_of_day": "night",
+      "frames": 944,
+      "creature_frames": 704,
+      "rock_only_frames": 90,
+      "empty_frames": 150,
+      "total_boxes": 1841,
+      "class_counts": {
+        "虾": 203,
+        "蟹": 224,
+        "海胆": 36,
+        "螯龙虾": 15,
+        "螯龙虾正面": 127,
+        "螯龙虾举钳": 71,
+        "鱼影": 41,
+        "礁岩": 1124
+      }
+    },
+    {
+      "video_id": 23,
+      "seq": "2026-12-08_21-10-17",
+      "folder": "23-2026-12-08_21-10-17",
+      "origin_video": "origin-data/23-2026-12-08_21-10-17.mp4",
+      "time_of_day": "night",
+      "frames": 583,
+      "creature_frames": 283,
+      "rock_only_frames": 219,
+      "empty_frames": 81,
+      "total_boxes": 1280,
+      "class_counts": {
+        "蟹": 283,
+        "鱼影": 4,
+        "礁岩": 993
+      }
+    },
+    {
+      "video_id": 24,
+      "seq": "2026-12-08_21-11-43",
+      "folder": "24-2026-12-08_21-11-43",
+      "origin_video": "origin-data/24-2026-12-08_21-11-43.mp4",
+      "time_of_day": "night",
+      "frames": 684,
+      "creature_frames": 319,
+      "rock_only_frames": 338,
+      "empty_frames": 27,
+      "total_boxes": 1411,
+      "class_counts": {
+        "寄居蟹": 113,
+        "海胆": 67,
+        "龙虾": 108,
+        "鱼影": 74,
+        "礁岩": 1049
+      }
+    },
+    {
+      "video_id": 25,
+      "seq": "2026-12-08_21-13-29",
+      "folder": "25-2026-12-08_21-13-29",
+      "origin_video": "origin-data/25-2026-12-08_21-13-29.mp4",
+      "time_of_day": "night",
+      "frames": 420,
+      "creature_frames": 254,
+      "rock_only_frames": 150,
+      "empty_frames": 16,
+      "total_boxes": 994,
+      "class_counts": {
+        "蟹": 254,
+        "鱼影": 12,
+        "礁岩": 728
+      }
+    },
+    {
+      "video_id": 26,
+      "seq": "2026-12-08_21-15-57",
+      "folder": "26-2026-12-08_21-15-57",
+      "origin_video": "origin-data/26-2026-12-08_21-15-57.mp4",
+      "time_of_day": "night",
+      "frames": 596,
+      "creature_frames": 337,
+      "rock_only_frames": 234,
+      "empty_frames": 25,
+      "total_boxes": 1232,
+      "class_counts": {
+        "蟹": 96,
+        "寄居蟹": 19,
+        "龙虾": 217,
+        "鱼影": 12,
+        "礁岩": 888
+      }
+    },
+    {
+      "video_id": 27,
+      "seq": "2026-12-08_21-17-54",
+      "folder": "27-2026-12-08_21-17-54",
+      "origin_video": "origin-data/27-2026-12-08_21-17-54.mp4",
+      "time_of_day": "night",
+      "frames": 637,
+      "creature_frames": 264,
+      "rock_only_frames": 307,
+      "empty_frames": 66,
+      "total_boxes": 950,
+      "class_counts": {
+        "虾": 85,
+        "龙虾": 136,
+        "鱼影": 71,
+        "礁岩": 658
+      }
+    },
+    {
+      "video_id": 28,
+      "seq": "2026-12-08_21-39-53",
+      "folder": "28-2026-12-08_21-39-53",
+      "origin_video": "origin-data/28-2026-12-08_21-39-53.mp4",
+      "time_of_day": "night",
+      "frames": 533,
+      "creature_frames": 368,
+      "rock_only_frames": 69,
+      "empty_frames": 96,
+      "total_boxes": 949,
+      "class_counts": {
+        "蟹": 218,
+        "海胆": 155,
+        "鱼影": 67,
+        "礁岩": 509
+      }
+    },
+    {
+      "video_id": 29,
+      "seq": "2026-12-08_21-41-06",
+      "folder": "29-2026-12-08_21-41-06",
+      "origin_video": "origin-data/29-2026-12-08_21-41-06.mp4",
+      "time_of_day": "night",
+      "frames": 397,
+      "creature_frames": 230,
+      "rock_only_frames": 136,
+      "empty_frames": 31,
+      "total_boxes": 949,
+      "class_counts": {
+        "虾": 50,
+        "龙虾": 177,
+        "鱼影": 99,
+        "礁岩": 623
+      }
+    },
+    {
+      "video_id": 30,
+      "seq": "2026-12-08_21-44-04",
+      "folder": "30-2026-12-08_21-44-04",
+      "origin_video": "origin-data/30-2026-12-08_21-44-04.mp4",
+      "time_of_day": "night",
+      "frames": 555,
+      "creature_frames": 426,
+      "rock_only_frames": 113,
+      "empty_frames": 16,
+      "total_boxes": 1320,
+      "class_counts": {
+        "虾": 67,
+        "蟹": 85,
+        "海胆": 104,
+        "龙虾": 201,
+        "鱼影": 49,
+        "礁岩": 814
+      }
+    },
+    {
+      "video_id": 31,
+      "seq": "2026-12-08_21-45-17",
+      "folder": "31-2026-12-08_21-45-17",
+      "origin_video": "origin-data/31-2026-12-08_21-45-17.mp4",
+      "time_of_day": "night",
+      "frames": 431,
+      "creature_frames": 256,
+      "rock_only_frames": 136,
+      "empty_frames": 39,
+      "total_boxes": 879,
+      "class_counts": {
+        "蟹": 207,
+        "海胆": 90,
+        "鱼影": 28,
+        "礁岩": 554
+      }
+    },
+    {
+      "video_id": 32,
+      "seq": "2026-12-08_21-46-18",
+      "folder": "32-2026-12-08_21-46-18",
+      "origin_video": "origin-data/32-2026-12-08_21-46-18.mp4",
+      "time_of_day": "night",
+      "frames": 438,
+      "creature_frames": 144,
+      "rock_only_frames": 185,
+      "empty_frames": 109,
+      "total_boxes": 707,
+      "class_counts": {
+        "虾": 54,
+        "蟹": 36,
+        "鱼影": 104,
+        "礁岩": 513
+      }
+    },
+    {
+      "video_id": 33,
+      "seq": "2026-12-08_21-47-08",
+      "folder": "33-2026-12-08_21-47-08",
+      "origin_video": "origin-data/33-2026-12-08_21-47-08.mp4",
+      "time_of_day": "night",
+      "frames": 490,
+      "creature_frames": 239,
+      "rock_only_frames": 142,
+      "empty_frames": 109,
+      "total_boxes": 844,
+      "class_counts": {
+        "蟹": 133,
+        "贝壳": 47,
+        "龙虾": 63,
+        "鱼影": 9,
+        "礁岩": 592
+      }
+    },
+    {
+      "video_id": 34,
+      "seq": "2026-12-08_21-55-49",
+      "folder": "34-2026-12-08_21-55-49",
+      "origin_video": "origin-data/34-2026-12-08_21-55-49.mp4",
+      "time_of_day": "night",
+      "frames": 449,
+      "creature_frames": 305,
+      "rock_only_frames": 140,
+      "empty_frames": 4,
+      "total_boxes": 947,
+      "class_counts": {
+        "螯龙虾正面": 117,
+        "螯龙虾举钳": 72,
+        "龙虾": 101,
+        "鱼影": 15,
+        "礁岩": 642
+      }
+    },
+    {
+      "video_id": 35,
+      "seq": "2026-12-08_21-59-29",
+      "folder": "35-2026-12-08_21-59-29",
+      "origin_video": "origin-data/35-2026-12-08_21-59-29.mp4",
+      "time_of_day": "night",
+      "frames": 1723,
+      "creature_frames": 1601,
+      "rock_only_frames": 106,
+      "empty_frames": 16,
+      "total_boxes": 5525,
+      "class_counts": {
+        "蟹": 141,
+        "寄居蟹": 163,
+        "海胆": 1212,
+        "海螯虾": 1111,
+        "海螯虾正面": 386,
+        "鱼影": 28,
+        "礁岩": 2484
+      }
+    },
+    {
+      "video_id": 36,
+      "seq": "2026-12-08_22-13-06",
+      "folder": "36-2026-12-08_22-13-06",
+      "origin_video": "origin-data/36-2026-12-08_22-13-06.mp4",
+      "time_of_day": "night",
+      "frames": 289,
+      "creature_frames": 128,
+      "rock_only_frames": 130,
+      "empty_frames": 31,
+      "total_boxes": 636,
+      "class_counts": {
+        "蟹": 116,
+        "鱼影": 12,
+        "礁岩": 508
+      }
+    },
+    {
+      "video_id": 37,
+      "seq": "2026-12-08_22-14-18",
+      "folder": "37-2026-12-08_22-14-18",
+      "origin_video": "origin-data/37-2026-12-08_22-14-18.mp4",
+      "time_of_day": "night",
+      "frames": 1283,
+      "creature_frames": 547,
+      "rock_only_frames": 482,
+      "empty_frames": 254,
+      "total_boxes": 2171,
+      "class_counts": {
+        "虾": 60,
+        "蟹": 196,
+        "海胆": 137,
+        "龙虾": 68,
+        "鱼影": 131,
+        "礁岩": 1579
+      }
+    },
+    {
+      "video_id": 38,
+      "seq": "2026-12-08_22-26-56",
+      "folder": "38-2026-12-08_22-26-56",
+      "origin_video": "origin-data/38-2026-12-08_22-26-56.mp4",
+      "time_of_day": "night",
+      "frames": 436,
+      "creature_frames": 171,
+      "rock_only_frames": 204,
+      "empty_frames": 61,
+      "total_boxes": 914,
+      "class_counts": {
+        "虾": 26,
+        "蟹": 46,
+        "寄居蟹": 58,
+        "龙虾": 15,
+        "其他": 5,
+        "鱼影": 37,
+        "礁岩": 727
+      }
+    },
+    {
+      "video_id": 39,
+      "seq": "2026-12-08_22-30-35",
+      "folder": "39-2026-12-08_22-30-35",
+      "origin_video": "origin-data/39-2026-12-08_22-30-35.mp4",
+      "time_of_day": "night",
+      "frames": 288,
+      "creature_frames": 96,
+      "rock_only_frames": 134,
+      "empty_frames": 58,
+      "total_boxes": 384,
+      "class_counts": {
+        "蟹": 32,
+        "海胆": 49,
+        "鱼影": 40,
+        "礁岩": 263
+      }
+    },
+    {
+      "video_id": 40,
+      "seq": "2026-12-09_13-39-35",
+      "folder": "40-2026-12-09_13-39-35",
+      "origin_video": "origin-data/40-2026-12-09_13-39-35.mp4",
+      "time_of_day": "day",
+      "frames": 229,
+      "creature_frames": 125,
+      "rock_only_frames": 93,
+      "empty_frames": 11,
+      "total_boxes": 379,
+      "class_counts": {
+        "蟹": 13,
+        "龙虾": 112,
+        "礁岩": 254
+      }
+    },
+    {
+      "video_id": 41,
+      "seq": "2026-12-09_13-40-36",
+      "folder": "41-2026-12-09_13-40-36",
+      "origin_video": "origin-data/41-2026-12-09_13-40-36.mp4",
+      "time_of_day": "day",
+      "frames": 242,
+      "creature_frames": 161,
+      "rock_only_frames": 67,
+      "empty_frames": 14,
+      "total_boxes": 490,
+      "class_counts": {
+        "虾": 83,
+        "海胆": 30,
+        "鱼影": 78,
+        "礁岩": 299
+      }
+    },
+    {
+      "video_id": 42,
+      "seq": "2026-12-09_13-41-14",
+      "folder": "42-2026-12-09_13-41-14",
+      "origin_video": "origin-data/42-2026-12-09_13-41-14.mp4",
+      "time_of_day": "day",
+      "frames": 382,
+      "creature_frames": 203,
+      "rock_only_frames": 151,
+      "empty_frames": 28,
+      "total_boxes": 956,
+      "class_counts": {
+        "虾": 126,
+        "蟹": 96,
+        "海胆": 158,
+        "贝壳": 40,
+        "鱼影": 3,
+        "礁岩": 533
+      }
+    },
+    {
+      "video_id": 43,
+      "seq": "2026-12-09_13-42-11",
+      "folder": "43-2026-12-09_13-42-11",
+      "origin_video": "origin-data/43-2026-12-09_13-42-11.mp4",
+      "time_of_day": "day",
+      "frames": 272,
+      "creature_frames": 164,
+      "rock_only_frames": 85,
+      "empty_frames": 23,
+      "total_boxes": 529,
+      "class_counts": {
+        "寄居蟹": 103,
+        "贝壳": 56,
+        "鱼影": 31,
+        "礁岩": 339
+      }
+    },
+    {
+      "video_id": 44,
+      "seq": "2026-12-09_13-48-29",
+      "folder": "44-2026-12-09_13-48-29",
+      "origin_video": "origin-data/44-2026-12-09_13-48-29.mp4",
+      "time_of_day": "day",
+      "frames": 244,
+      "creature_frames": 85,
+      "rock_only_frames": 124,
+      "empty_frames": 35,
+      "total_boxes": 377,
+      "class_counts": {
+        "海胆": 61,
+        "鱼影": 24,
+        "礁岩": 292
+      }
+    },
+    {
+      "video_id": 45,
+      "seq": "2026-12-09_13-49-07",
+      "folder": "45-2026-12-09_13-49-07",
+      "origin_video": "origin-data/45-2026-12-09_13-49-07.mp4",
+      "time_of_day": "day",
+      "frames": 331,
+      "creature_frames": 238,
+      "rock_only_frames": 58,
+      "empty_frames": 35,
+      "total_boxes": 606,
+      "class_counts": {
+        "虾": 46,
+        "蟹": 193,
+        "海胆": 55,
+        "鱼影": 12,
+        "礁岩": 300
+      }
+    },
+    {
+      "video_id": 46,
+      "seq": "2026-12-09_13-50-05",
+      "folder": "46-2026-12-09_13-50-05",
+      "origin_video": "origin-data/46-2026-12-09_13-50-05.mp4",
+      "time_of_day": "day",
+      "frames": 781,
+      "creature_frames": 446,
+      "rock_only_frames": 168,
+      "empty_frames": 167,
+      "total_boxes": 1112,
+      "class_counts": {
+        "蟹": 101,
+        "贝壳": 71,
+        "海螯虾": 194,
+        "海螯虾正面": 57,
+        "鱼影": 27,
+        "礁岩": 662
+      }
+    },
+    {
+      "video_id": 47,
+      "seq": "2026-12-09_13-51-56",
+      "folder": "47-2026-12-09_13-51-56",
+      "origin_video": "origin-data/47-2026-12-09_13-51-56.mp4",
+      "time_of_day": "day",
+      "frames": 822,
+      "creature_frames": 584,
+      "rock_only_frames": 166,
+      "empty_frames": 72,
+      "total_boxes": 1485,
+      "class_counts": {
+        "寄居蟹": 229,
+        "海胆": 55,
+        "海螯虾": 184,
+        "海螯虾正面": 77,
+        "龙虾": 133,
+        "鱼影": 78,
+        "礁岩": 729
+      }
+    },
+    {
+      "video_id": 48,
+      "seq": "2026-12-09_13-55-38",
+      "folder": "48-2026-12-09_13-55-38",
+      "origin_video": "origin-data/48-2026-12-09_13-55-38.mp4",
+      "time_of_day": "day",
+      "frames": 469,
+      "creature_frames": 153,
+      "rock_only_frames": 229,
+      "empty_frames": 87,
+      "total_boxes": 669,
+      "class_counts": {
+        "蟹": 41,
+        "贝壳": 20,
+        "龙虾": 42,
+        "鱼影": 82,
+        "礁岩": 484
+      }
+    },
+    {
+      "video_id": 49,
+      "seq": "2026-12-09_14-20-32",
+      "folder": "49-2026-12-09_14-20-32",
+      "origin_video": "origin-data/49-2026-12-09_14-20-32.mp4",
+      "time_of_day": "day",
+      "frames": 394,
+      "creature_frames": 227,
+      "rock_only_frames": 108,
+      "empty_frames": 59,
+      "total_boxes": 699,
+      "class_counts": {
+        "蟹": 130,
+        "海胆": 26,
+        "龙虾": 99,
+        "鱼影": 13,
+        "礁岩": 431
+      }
+    },
+    {
+      "video_id": 50,
+      "seq": "2026-12-09_14-40-12",
+      "folder": "50-2026-12-09_14-40-12",
+      "origin_video": "origin-data/50-2026-12-09_14-40-12.mp4",
+      "time_of_day": "day",
+      "frames": 1264,
+      "creature_frames": 821,
+      "rock_only_frames": 302,
+      "empty_frames": 141,
+      "total_boxes": 2320,
+      "class_counts": {
+        "虾": 50,
+        "蟹": 181,
+        "寄居蟹": 116,
+        "海胆": 57,
+        "螯龙虾": 110,
+        "螯龙虾正面": 85,
+        "螯龙虾举钳": 89,
+        "龙虾": 36,
+        "鱼影": 296,
+        "礁岩": 1300
+      }
+    },
+    {
+      "video_id": 51,
+      "seq": "2026-12-09_14-42-33",
+      "folder": "51-2026-12-09_14-42-33",
+      "origin_video": "origin-data/51-2026-12-09_14-42-33.mp4",
+      "time_of_day": "day",
+      "frames": 707,
+      "creature_frames": 371,
+      "rock_only_frames": 158,
+      "empty_frames": 178,
+      "total_boxes": 982,
+      "class_counts": {
+        "虾": 97,
+        "蟹": 36,
+        "海胆": 94,
+        "贝壳": 101,
+        "鱼影": 72,
+        "礁岩": 582
+      }
+    },
+    {
+      "video_id": 52,
+      "seq": "2026-12-09_15-47-55",
+      "folder": "52-2026-12-09_15-47-55",
+      "origin_video": "origin-data/52-2026-12-09_15-47-55.mp4",
+      "time_of_day": "day",
+      "frames": 410,
+      "creature_frames": 206,
+      "rock_only_frames": 84,
+      "empty_frames": 120,
+      "total_boxes": 801,
+      "class_counts": {
+        "海胆": 82,
+        "贝壳": 126,
+        "鱼影": 71,
+        "礁岩": 522
+      }
+    },
+    {
+      "video_id": 53,
+      "seq": "2026-12-09_15-48-50",
+      "folder": "53-2026-12-09_15-48-50",
+      "origin_video": "origin-data/53-2026-12-09_15-48-50.mp4",
+      "time_of_day": "day",
+      "frames": 132,
+      "creature_frames": 89,
+      "rock_only_frames": 12,
+      "empty_frames": 31,
+      "total_boxes": 191,
+      "class_counts": {
+        "蟹": 59,
+        "龙虾": 34,
+        "礁岩": 98
+      }
+    },
+    {
+      "video_id": 54,
+      "seq": "2026-12-09_15-49-27",
+      "folder": "54-2026-12-09_15-49-27",
+      "origin_video": "origin-data/54-2026-12-09_15-49-27.mp4",
+      "time_of_day": "day",
+      "frames": 260,
+      "creature_frames": 150,
+      "rock_only_frames": 104,
+      "empty_frames": 6,
+      "total_boxes": 637,
+      "class_counts": {
+        "虾": 50,
+        "蟹": 50,
+        "鱼影": 145,
+        "礁岩": 392
+      }
+    },
+    {
+      "video_id": 55,
+      "seq": "2026-12-09_15-50-23",
+      "folder": "55-2026-12-09_15-50-23",
+      "origin_video": "origin-data/55-2026-12-09_15-50-23.mp4",
+      "time_of_day": "day",
+      "frames": 464,
+      "creature_frames": 218,
+      "rock_only_frames": 164,
+      "empty_frames": 82,
+      "total_boxes": 840,
+      "class_counts": {
+        "虾": 50,
+        "蟹": 89,
+        "海胆": 39,
+        "鱼影": 46,
+        "礁岩": 616
+      }
+    },
+    {
+      "video_id": 56,
+      "seq": "2026-12-09_16-29-32",
+      "folder": "56-2026-12-09_16-29-32",
+      "origin_video": "origin-data/56-2026-12-09_16-29-32.mp4",
+      "time_of_day": "day",
+      "frames": 224,
+      "creature_frames": 118,
+      "rock_only_frames": 89,
+      "empty_frames": 17,
+      "total_boxes": 334,
+      "class_counts": {
+        "蟹": 64,
+        "龙虾": 50,
+        "鱼影": 4,
+        "礁岩": 216
+      }
+    },
+    {
+      "video_id": 57,
+      "seq": "2026-12-09_16-30-12",
+      "folder": "57-2026-12-09_16-30-12",
+      "origin_video": "origin-data/57-2026-12-09_16-30-12.mp4",
+      "time_of_day": "day",
+      "frames": 362,
+      "creature_frames": 303,
+      "rock_only_frames": 56,
+      "empty_frames": 3,
+      "total_boxes": 894,
+      "class_counts": {
+        "龙虾": 205,
+        "鱼影": 194,
+        "礁岩": 495
+      }
+    },
+    {
+      "video_id": 58,
+      "seq": "2026-12-09_16-31-06",
+      "folder": "58-2026-12-09_16-31-06",
+      "origin_video": "origin-data/58-2026-12-09_16-31-06.mp4",
+      "time_of_day": "day",
+      "frames": 141,
+      "creature_frames": 132,
+      "rock_only_frames": 9,
+      "empty_frames": 0,
+      "total_boxes": 273,
+      "class_counts": {
+        "龙虾": 106,
+        "鱼影": 26,
+        "礁岩": 141
+      }
+    },
+    {
+      "video_id": 59,
+      "seq": "2026-12-09_16-31-49",
+      "folder": "59-2026-12-09_16-31-49",
+      "origin_video": "origin-data/59-2026-12-09_16-31-49.mp4",
+      "time_of_day": "day",
+      "frames": 271,
+      "creature_frames": 139,
+      "rock_only_frames": 86,
+      "empty_frames": 46,
+      "total_boxes": 410,
+      "class_counts": {
+        "虾": 56,
+        "海胆": 73,
+        "螯龙虾": 23,
+        "鱼影": 31,
+        "礁岩": 227
+      }
+    },
+    {
+      "video_id": 60,
+      "seq": "2026-12-09_16-33-43",
+      "folder": "60-2026-12-09_16-33-43",
+      "origin_video": "origin-data/60-2026-12-09_16-33-43.mp4",
+      "time_of_day": "day",
+      "frames": 589,
+      "creature_frames": 400,
+      "rock_only_frames": 123,
+      "empty_frames": 66,
+      "total_boxes": 1365,
+      "class_counts": {
+        "虾": 46,
+        "蟹": 228,
+        "海胆": 263,
+        "海螯虾": 229,
+        "海螯虾正面": 31,
+        "礁岩": 568
+      }
+    },
+    {
+      "video_id": 61,
+      "seq": "2026-12-09_16-35-32",
+      "folder": "61-2026-12-09_16-35-32",
+      "origin_video": "origin-data/61-2026-12-09_16-35-32.mp4",
+      "time_of_day": "day",
+      "frames": 279,
+      "creature_frames": 159,
+      "rock_only_frames": 103,
+      "empty_frames": 17,
+      "total_boxes": 476,
+      "class_counts": {
+        "龙虾": 168,
+        "礁岩": 308
+      }
+    },
+    {
+      "video_id": 62,
+      "seq": "2026-12-09_16-36-20",
+      "folder": "62-2026-12-09_16-36-20",
+      "origin_video": "origin-data/62-2026-12-09_16-36-20.mp4",
+      "time_of_day": "day",
+      "frames": 283,
+      "creature_frames": 149,
+      "rock_only_frames": 91,
+      "empty_frames": 43,
+      "total_boxes": 553,
+      "class_counts": {
+        "蟹": 190,
+        "贝壳": 32,
+        "鱼影": 4,
+        "礁岩": 327
+      }
+    },
+    {
+      "video_id": 63,
+      "seq": "2026-12-09_16-37-03",
+      "folder": "63-2026-12-09_16-37-03",
+      "origin_video": "origin-data/63-2026-12-09_16-37-03.mp4",
+      "time_of_day": "day",
+      "frames": 506,
+      "creature_frames": 441,
+      "rock_only_frames": 50,
+      "empty_frames": 15,
+      "total_boxes": 843,
+      "class_counts": {
+        "蟹": 70,
+        "海胆": 88,
+        "螯龙虾": 129,
+        "螯龙虾正面": 120,
+        "螯龙虾举钳": 61,
+        "鱼影": 67,
+        "礁岩": 308
+      }
+    },
+    {
+      "video_id": 64,
+      "seq": "2026-12-09_16-38-03",
+      "folder": "64-2026-12-09_16-38-03",
+      "origin_video": "origin-data/64-2026-12-09_16-38-03.mp4",
+      "time_of_day": "day",
+      "frames": 130,
+      "creature_frames": 96,
+      "rock_only_frames": 34,
+      "empty_frames": 0,
+      "total_boxes": 362,
+      "class_counts": {
+        "蟹": 90,
+        "鱼影": 6,
+        "礁岩": 266
+      }
+    },
+    {
+      "video_id": 65,
+      "seq": "2026-12-09_16-38-39",
+      "folder": "65-2026-12-09_16-38-39",
+      "origin_video": "origin-data/65-2026-12-09_16-38-39.mp4",
+      "time_of_day": "day",
+      "frames": 192,
+      "creature_frames": 103,
+      "rock_only_frames": 75,
+      "empty_frames": 14,
+      "total_boxes": 440,
+      "class_counts": {
+        "龙虾": 103,
+        "礁岩": 337
+      }
+    },
+    {
+      "video_id": 66,
+      "seq": "2026-12-10_11-05-58",
+      "folder": "66-2026-12-10_11-05-58",
+      "origin_video": "origin-data/66-2026-12-10_11-05-58.mp4",
+      "time_of_day": "day",
+      "frames": 482,
+      "creature_frames": 344,
+      "rock_only_frames": 122,
+      "empty_frames": 16,
+      "total_boxes": 1130,
+      "class_counts": {
+        "虾": 76,
+        "寄居蟹": 84,
+        "海胆": 249,
+        "贝壳": 101,
+        "鱼影": 54,
+        "礁岩": 566
+      }
+    },
+    {
+      "video_id": 67,
+      "seq": "2026-12-10_11-07-04",
+      "folder": "67-2026-12-10_11-07-04",
+      "origin_video": "origin-data/67-2026-12-10_11-07-04.mp4",
+      "time_of_day": "day",
+      "frames": 165,
+      "creature_frames": 92,
+      "rock_only_frames": 62,
+      "empty_frames": 11,
+      "total_boxes": 449,
+      "class_counts": {
+        "虾": 59,
+        "海胆": 92,
+        "礁岩": 298
+      }
+    },
+    {
+      "video_id": 68,
+      "seq": "2026-12-10_11-07-46",
+      "folder": "68-2026-12-10_11-07-46",
+      "origin_video": "origin-data/68-2026-12-10_11-07-46.mp4",
+      "time_of_day": "day",
+      "frames": 637,
+      "creature_frames": 587,
+      "rock_only_frames": 41,
+      "empty_frames": 9,
+      "total_boxes": 1815,
+      "class_counts": {
+        "虾": 2,
+        "蟹": 3,
+        "寄居蟹": 196,
+        "海胆": 230,
+        "贝壳": 92,
+        "螯龙虾": 138,
+        "螯龙虾正面": 153,
+        "螯龙虾举钳": 63,
+        "鱼影": 153,
+        "礁岩": 785
+      }
+    },
+    {
+      "video_id": 69,
+      "seq": "2026-12-10_11-09-07",
+      "folder": "69-2026-12-10_11-09-07",
+      "origin_video": "origin-data/69-2026-12-10_11-09-07.mp4",
+      "time_of_day": "day",
+      "frames": 116,
+      "creature_frames": 59,
+      "rock_only_frames": 57,
+      "empty_frames": 0,
+      "total_boxes": 206,
+      "class_counts": {
+        "蟹": 42,
+        "鱼影": 41,
+        "礁岩": 123
+      }
+    },
+    {
+      "video_id": 70,
+      "seq": "2026-12-10_11-09-50",
+      "folder": "70-2026-12-10_11-09-50",
+      "origin_video": "origin-data/70-2026-12-10_11-09-50.mp4",
+      "time_of_day": "day",
+      "frames": 363,
+      "creature_frames": 220,
+      "rock_only_frames": 141,
+      "empty_frames": 2,
+      "total_boxes": 956,
+      "class_counts": {
+        "虾": 33,
+        "贝壳": 95,
+        "螯龙虾": 52,
+        "螯龙虾正面": 5,
+        "龙虾": 50,
+        "鱼影": 115,
+        "礁岩": 606
+      }
+    },
+    {
+      "video_id": 71,
+      "seq": "2026-12-10_11-10-51",
+      "folder": "71-2026-12-10_11-10-51",
+      "origin_video": "origin-data/71-2026-12-10_11-10-51.mp4",
+      "time_of_day": "day",
+      "frames": 323,
+      "creature_frames": 168,
+      "rock_only_frames": 131,
+      "empty_frames": 24,
+      "total_boxes": 670,
+      "class_counts": {
+        "蟹": 107,
+        "鱼影": 89,
+        "礁岩": 474
+      }
+    },
+    {
+      "video_id": 72,
+      "seq": "2026-12-10_11-11-49",
+      "folder": "72-2026-12-10_11-11-49",
+      "origin_video": "origin-data/72-2026-12-10_11-11-49.mp4",
+      "time_of_day": "day",
+      "frames": 242,
+      "creature_frames": 217,
+      "rock_only_frames": 25,
+      "empty_frames": 0,
+      "total_boxes": 575,
+      "class_counts": {
+        "龙虾": 217,
+        "鱼影": 19,
+        "礁岩": 339
+      }
+    },
+    {
+      "video_id": 73,
+      "seq": "2026-12-10_11-12-19",
+      "folder": "73-2026-12-10_11-12-19",
+      "origin_video": "origin-data/73-2026-12-10_11-12-19.mp4",
+      "time_of_day": "day",
+      "frames": 366,
+      "creature_frames": 281,
+      "rock_only_frames": 85,
+      "empty_frames": 0,
+      "total_boxes": 796,
+      "class_counts": {
+        "蟹": 48,
+        "螯龙虾": 40,
+        "螯龙虾正面": 88,
+        "螯龙虾举钳": 72,
+        "龙虾": 1,
+        "鱼影": 65,
+        "礁岩": 482
+      }
+    },
+    {
+      "video_id": 74,
+      "seq": "2026-12-10_11-13-09",
+      "folder": "74-2026-12-10_11-13-09",
+      "origin_video": "origin-data/74-2026-12-10_11-13-09.mp4",
+      "time_of_day": "day",
+      "frames": 195,
+      "creature_frames": 67,
+      "rock_only_frames": 70,
+      "empty_frames": 58,
+      "total_boxes": 265,
+      "class_counts": {
+        "蟹": 49,
+        "鱼影": 34,
+        "礁岩": 182
+      }
+    },
+    {
+      "video_id": 75,
+      "seq": "2026-12-10_11-26-57",
+      "folder": "75-2026-12-10_11-26-57",
+      "origin_video": "origin-data/75-2026-12-10_11-26-57.mp4",
+      "time_of_day": "day",
+      "frames": 425,
+      "creature_frames": 255,
+      "rock_only_frames": 107,
+      "empty_frames": 63,
+      "total_boxes": 813,
+      "class_counts": {
+        "蟹": 28,
+        "寄居蟹": 137,
+        "海胆": 41,
+        "贝壳": 50,
+        "鱼影": 57,
+        "礁岩": 500
+      }
+    },
+    {
+      "video_id": 76,
+      "seq": "2026-12-10_11-27-45",
+      "folder": "76-2026-12-10_11-27-45",
+      "origin_video": "origin-data/76-2026-12-10_11-27-45.mp4",
+      "time_of_day": "day",
+      "frames": 601,
+      "creature_frames": 397,
+      "rock_only_frames": 177,
+      "empty_frames": 27,
+      "total_boxes": 1812,
+      "class_counts": {
+        "虾": 400,
+        "蟹": 15,
+        "海螯虾": 179,
+        "海螯虾正面": 31,
+        "鱼影": 29,
+        "礁岩": 1158
+      }
+    },
+    {
+      "video_id": 77,
+      "seq": "2026-12-10_11-29-02",
+      "folder": "77-2026-12-10_11-29-02",
+      "origin_video": "origin-data/77-2026-12-10_11-29-02.mp4",
+      "time_of_day": "day",
+      "frames": 469,
+      "creature_frames": 372,
+      "rock_only_frames": 78,
+      "empty_frames": 19,
+      "total_boxes": 1039,
+      "class_counts": {
+        "蟹": 133,
+        "海胆": 1,
+        "贝壳": 35,
+        "龙虾": 180,
+        "鱼影": 71,
+        "礁岩": 619
+      }
+    },
+    {
+      "video_id": 78,
+      "seq": "2026-12-10_11-30-02",
+      "folder": "78-2026-12-10_11-30-02",
+      "origin_video": "origin-data/78-2026-12-10_11-30-02.mp4",
+      "time_of_day": "day",
+      "frames": 198,
+      "creature_frames": 100,
+      "rock_only_frames": 86,
+      "empty_frames": 12,
+      "total_boxes": 448,
+      "class_counts": {
+        "虾": 73,
+        "贝壳": 58,
+        "鱼影": 57,
+        "礁岩": 260
+      }
+    }
+  ]
+}
