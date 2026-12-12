@@ -31,7 +31,7 @@
 
 ### Key Observations
 
-- **Background Dominance & Long-Tail Postures**: `Reef Rock` accounts for 64.1% of all boxes (51,065 instances), acting as a dense structural distractor. Among marine species (28,593 boxes), common targets (`Crab`: 5,777; `Sea Urchin`: 3,988; `Fish Shadow`: 3,751) outnumber rare fine-grained states (`Langoustine (Front)`: 632; `Clawed Lobster (Raised)`: 868) by up to **9.1×**.
+- **Background Dominance & Long-Tail Postures**: `Reef Rock` accounts for 64.1% of all boxes (51,065 instances), acting as a dense structural distractor. Among marine species (28,593 boxes), common targets (`Crab`: 5,777; `Urchin / Sea Pineapple`: 3,988; `Fish Shadow`: 3,751) outnumber rare fine-grained states (`Langoustine (Front)`: 632; `Clawed Lobster (Raised)`: 868) by up to **9.1×**. Note that ID `3` (`Urchin / Sea Pineapple`) groups morphologically similar sessile benthic targets (sea urchins and sea pineapples/ascidians).
 - **Diurnal Shift Despite 1:1 Video Balance**: Although video counts are strictly balanced (39 Night / 39 Day), night sequences are longer on average (23,505 vs. 14,962 frames) and exhibit higher `Crab` and `Clawed Lobster` density, whereas daytime recordings contain higher proportions of `Shrimp` (58% day), `Shell` (59% day), `Hermit Crab` (56% day), and `Fish Shadow` (56% day).
 - **Zero-Leakage Stratification & Natural Negatives**: Retaining all 4,272 empty frames (11.1%) and 12,128 reef-only frames (31.5%) reflects realistic shoreline traversal and suppresses false positives on specular water reflections. Both `eval_70_15_15` (`54 / 12 / 12` videos) and `full_90_10` (`70 / 8` videos) guarantee 1:1 night/day video balance and 100% coverage of all 13 active classes (including `Langoustine`, present in only 7 videos) across every subset.
 
@@ -45,7 +45,7 @@
 | 0 | `Shrimp` | `虾` | 2,162 | 915 | 1,247 |
 | 1 | `Crab` | `蟹` | 5,777 | 3,721 | 2,056 |
 | 2 | `Hermit Crab` | `寄居蟹` | 1,533 | 668 | 865 |
-| 3 | `Sea Urchin` | `海胆` | 3,988 | 2,294 | 1,694 |
+| 3 | `Urchin / Sea Pineapple` | `海胆` | 3,988 | 2,294 | 1,694 |
 | 4 | `Shell` | `贝壳` | 1,494 | 617 | 877 |
 | 5 | `Langoustine` | `海螯虾` | 2,128 | 1,342 | 786 |
 | 6 | `Langoustine (Front)` | `海螯虾正面` | 632 | 436 | 196 |
@@ -104,7 +104,7 @@ All baselines are trained on an NVIDIA RTX 5090 under a unified protocol: full n
 | `Shrimp` | 35.3 | 34.3 |
 | `Crab` | 53.4 | 51.0 |
 | `Hermit Crab` | 18.6 | 19.1 |
-| `Sea Urchin` | 53.6 | 52.2 |
+| `Urchin / Sea Pineapple` | 53.6 | 52.2 |
 | `Shell` | 37.8 | 28.2 |
 | `Langoustine` | 71.7 | 69.3 |
 | `Langoustine (Front)` | 18.7 | 24.1 |
