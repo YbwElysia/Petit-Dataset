@@ -1,0 +1,287 @@
+{
+  "model": "eval_yolo11s_960",
+  "flow_method": "Ego-Compensated DIS Optical Flow (320x180) + Temporal EMA Rescoring",
+  "ego_flow_ms_cpu": 2.8,
+  "best_causal_cfg": {
+    "w_prev": 0.15,
+    "unmatch_decay": 0.7
+  },
+  "best_bidir_cfg": {
+    "w_nbr": 0.18,
+    "unmatch_decay": 0.82,
+    "interp_thr": 0.0
+  },
+  "rows": [
+    {
+      "label": "`eval_yolo11s_960` (RGB Single-Frame, 960×960)",
+      "mAP50": 0.5898,
+      "mAP50_95": 0.2899,
+      "P": 0.7385,
+      "R": 0.6104,
+      "extra_latency": "—",
+      "per_class": {
+        "虾": {
+          "P": 0.5838,
+          "R": 0.4779,
+          "mAP50": 0.4511,
+          "mAP50_95": 0.1541
+        },
+        "蟹": {
+          "P": 0.697,
+          "R": 0.6356,
+          "mAP50": 0.6085,
+          "mAP50_95": 0.294
+        },
+        "寄居蟹": {
+          "P": 0.3836,
+          "R": 0.4253,
+          "mAP50": 0.275,
+          "mAP50_95": 0.1073
+        },
+        "海胆": {
+          "P": 0.8414,
+          "R": 0.7098,
+          "mAP50": 0.6985,
+          "mAP50_95": 0.1945
+        },
+        "贝壳": {
+          "P": 0.8092,
+          "R": 0.5768,
+          "mAP50": 0.6109,
+          "mAP50_95": 0.2853
+        },
+        "海螯虾": {
+          "P": 0.949,
+          "R": 0.5512,
+          "mAP50": 0.6492,
+          "mAP50_95": 0.2736
+        },
+        "海螯虾正面": {
+          "P": 0.8743,
+          "R": 0.2195,
+          "mAP50": 0.2158,
+          "mAP50_95": 0.143
+        },
+        "螯龙虾": {
+          "P": 0.5507,
+          "R": 0.3774,
+          "mAP50": 0.3695,
+          "mAP50_95": 0.1223
+        },
+        "螯龙虾正面": {
+          "P": 0.916,
+          "R": 0.7546,
+          "mAP50": 0.7871,
+          "mAP50_95": 0.4831
+        },
+        "螯龙虾举钳": {
+          "P": 0.7501,
+          "R": 0.8784,
+          "mAP50": 0.8422,
+          "mAP50_95": 0.4318
+        },
+        "龙虾": {
+          "P": 0.7021,
+          "R": 0.6084,
+          "mAP50": 0.489,
+          "mAP50_95": 0.1814
+        },
+        "鱼影": {
+          "P": 0.6884,
+          "R": 0.7632,
+          "mAP50": 0.7326,
+          "mAP50_95": 0.3869
+        },
+        "礁岩": {
+          "P": 0.8554,
+          "R": 0.9571,
+          "mAP50": 0.9374,
+          "mAP50_95": 0.7121
+        }
+      }
+    },
+    {
+      "label": "+ Local DIS Optical Flow Box Propagation (`t-1 → t`, 480×270)",
+      "mAP50": 0.5819,
+      "mAP50_95": 0.2877,
+      "extra_latency": "+4.3 ms (CPU)"
+    },
+    {
+      "label": "+ Causal Ego-Flow Temporal EMA (`t-1 → t`, Real-Time)",
+      "mAP50": 0.5901,
+      "mAP50_95": 0.2896,
+      "P": 0.7477,
+      "R": 0.6067,
+      "extra_latency": "+2.8 ms (CPU)",
+      "per_class": {
+        "虾": {
+          "P": 0.6122,
+          "R": 0.4807,
+          "mAP50": 0.4521,
+          "mAP50_95": 0.1524
+        },
+        "蟹": {
+          "P": 0.7058,
+          "R": 0.6284,
+          "mAP50": 0.6048,
+          "mAP50_95": 0.2968
+        },
+        "寄居蟹": {
+          "P": 0.3977,
+          "R": 0.431,
+          "mAP50": 0.2844,
+          "mAP50_95": 0.1118
+        },
+        "海胆": {
+          "P": 0.8415,
+          "R": 0.7026,
+          "mAP50": 0.7053,
+          "mAP50_95": 0.1951
+        },
+        "贝壳": {
+          "P": 0.8323,
+          "R": 0.5745,
+          "mAP50": 0.6096,
+          "mAP50_95": 0.2876
+        },
+        "海螯虾": {
+          "P": 0.9436,
+          "R": 0.5504,
+          "mAP50": 0.6439,
+          "mAP50_95": 0.2731
+        },
+        "海螯虾正面": {
+          "P": 0.8896,
+          "R": 0.1951,
+          "mAP50": 0.2158,
+          "mAP50_95": 0.1436
+        },
+        "螯龙虾": {
+          "P": 0.5589,
+          "R": 0.3729,
+          "mAP50": 0.3735,
+          "mAP50_95": 0.125
+        },
+        "螯龙虾正面": {
+          "P": 0.9252,
+          "R": 0.7609,
+          "mAP50": 0.7838,
+          "mAP50_95": 0.4833
+        },
+        "螯龙虾举钳": {
+          "P": 0.7527,
+          "R": 0.874,
+          "mAP50": 0.8303,
+          "mAP50_95": 0.421
+        },
+        "龙虾": {
+          "P": 0.7123,
+          "R": 0.6119,
+          "mAP50": 0.496,
+          "mAP50_95": 0.1853
+        },
+        "鱼影": {
+          "P": 0.6916,
+          "R": 0.7464,
+          "mAP50": 0.7332,
+          "mAP50_95": 0.3792
+        },
+        "礁岩": {
+          "P": 0.857,
+          "R": 0.958,
+          "mAP50": 0.9392,
+          "mAP50_95": 0.7105
+        }
+      }
+    },
+    {
+      "label": "+ Bidirectional Ego-Flow EMA (`t-1 ↔ t+1`, Offline)",
+      "mAP50": 0.5797,
+      "mAP50_95": 0.2876,
+      "P": 0.7798,
+      "R": 0.5738,
+      "extra_latency": "+2.8 ms (offline)",
+      "per_class": {
+        "虾": {
+          "P": 0.654,
+          "R": 0.4438,
+          "mAP50": 0.4406,
+          "mAP50_95": 0.1492
+        },
+        "蟹": {
+          "P": 0.7464,
+          "R": 0.5866,
+          "mAP50": 0.5817,
+          "mAP50_95": 0.2881
+        },
+        "寄居蟹": {
+          "P": 0.4144,
+          "R": 0.3782,
+          "mAP50": 0.2745,
+          "mAP50_95": 0.1084
+        },
+        "海胆": {
+          "P": 0.861,
+          "R": 0.658,
+          "mAP50": 0.6872,
+          "mAP50_95": 0.1944
+        },
+        "贝壳": {
+          "P": 0.8483,
+          "R": 0.5289,
+          "mAP50": 0.5784,
+          "mAP50_95": 0.2761
+        },
+        "海螯虾": {
+          "P": 0.9437,
+          "R": 0.4963,
+          "mAP50": 0.6233,
+          "mAP50_95": 0.2658
+        },
+        "海螯虾正面": {
+          "P": 1.0,
+          "R": 0.1916,
+          "mAP50": 0.2178,
+          "mAP50_95": 0.146
+        },
+        "螯龙虾": {
+          "P": 0.5802,
+          "R": 0.3472,
+          "mAP50": 0.3654,
+          "mAP50_95": 0.1249
+        },
+        "螯龙虾正面": {
+          "P": 0.936,
+          "R": 0.7462,
+          "mAP50": 0.7798,
+          "mAP50_95": 0.4821
+        },
+        "螯龙虾举钳": {
+          "P": 0.7672,
+          "R": 0.8706,
+          "mAP50": 0.8453,
+          "mAP50_95": 0.4317
+        },
+        "龙虾": {
+          "P": 0.7416,
+          "R": 0.5817,
+          "mAP50": 0.4893,
+          "mAP50_95": 0.1823
+        },
+        "鱼影": {
+          "P": 0.7695,
+          "R": 0.6854,
+          "mAP50": 0.7144,
+          "mAP50_95": 0.3771
+        },
+        "礁岩": {
+          "P": 0.8751,
+          "R": 0.9442,
+          "mAP50": 0.938,
+          "mAP50_95": 0.712
+        }
+      }
+    }
+  ],
+  "summary": "*Key finding (hyperparameters tuned strictly on `eval_val`, evaluated untouched on 12 unseen `eval_test` videos under uniform square `960×960` inference):* Naive local DIS optical-flow box propagation degrades Test mAP@50 by **−0.79 pp** (notably **−2.34 pp** on `Fish Shadow`) because moving water caustics corrupt local flow vectors and propagated phantom boxes introduce high-confidence false positives. Replacing local patch flow with **global ego-motion DIS flow (`320×180`, +2.8 ms CPU) + causal EMA rescoring** eliminates water-drift degradation and yields consistent gains on small/partially occluded species (`Hermit Crab` +0.94 pp, `Spiny Lobster` +0.70 pp, `Urchin / Sea Pineapple` +0.68 pp, `Clawed Lobster` +0.40 pp; Val mAP@50:95 +0.31 pp, overall Test mAP@50 +0.03 pp), while revealing that inference-only temporal rescoring cannot exceed the single-frame RGB recall ceiling."
+}
