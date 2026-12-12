@@ -88,7 +88,7 @@ All baselines are trained on an NVIDIA RTX 5090 under a unified protocol: full n
 > - **`eval_*` (`eval_70_15_15` · 54 Train / 12 Val / 12 Test videos)**: Strictly holds out 12 unseen videos (21.3% of frames) for unbiased cross-video benchmarking (`Test mAP@50`, `Test mAP@50:95`). Use `eval_*` for fair academic comparisons across architectures and resolutions.
 > - **`full_*` (`full_90_10` · 70 Train / 8 Val videos) — ⭐ Recommended for Deployment**: Trains on **~90% of all videos (+41% more training frames: 33,775 vs. 23,913)** with an 8-video validation set solely for early stopping. Because `full_*` covers nearly all coastal scenes and rare posture samples, **always prefer `full_*` weights for production inference and MaaPetit integration** (`full_yolo11s_960` / `full_yolov8n_960` for highest accuracy; `full_yolo11n_640` for ultra-fast CPU inference).
 
-### Quantitative Results (`7/8` Completed)
+### Quantitative Results (`8/8` Completed)
 
 | Model | Split | Arch | Input | Status | Val P / R (%) | Val mAP@50 | Val mAP@50:95 | **Test mAP@50** | **Test mAP@50:95** | GPU (5090) | **CPU ONNX (1080p)** | Weights |
 | --- | --- | --- | ---: | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | :---: |
@@ -99,7 +99,7 @@ All baselines are trained on an NVIDIA RTX 5090 under a unified protocol: full n
 | `eval_yolov8n_960` | `eval_70_15_15` | YOLOv8n | 960 | Done (49.9m) | 65.1 / 59.5 | 59.9 | 30.3 | **60.4** | **30.9** | 0.76 ms | 68.6 ms (15 fps) | [PT](../models/weights/eval_yolov8n_960.pt) · [ONNX](../models/onnx/eval_yolov8n_960.onnx) |
 | `full_yolov8n_960` ⭐ | `full_90_10` | YOLOv8n | 960 | Done (76.2m) | 71.6 / 58.5 | 61.8 | 32.9 | — | — | 1.01 ms | 74.5 ms (13 fps) | [PT](../models/weights/full_yolov8n_960.pt) · [ONNX](../models/onnx/full_yolov8n_960.onnx) |
 | `eval_yolo11s_960` | `eval_70_15_15` | YOLO11s | 960 | Done (67.0m) | 68.9 / 65.5 | 64.8 | 32.7 | **62.7** | **30.9** | 1.09 ms | 196.7 ms (5 fps) | [PT](../models/weights/eval_yolo11s_960.pt) · [ONNX](../models/onnx/eval_yolo11s_960.onnx) |
-| `full_yolo11s_960` ⭐ | `full_90_10` | YOLO11s | 960 | Training / Queued | — | — | — | — | — | — | — | — |
+| `full_yolo11s_960` ⭐ | `full_90_10` | YOLO11s | 960 | Done (102.1m) | 73.6 / 64.4 | 66.8 | 35.2 | — | — | 1.10 ms | 197.7 ms (5 fps) | [PT](../models/weights/full_yolo11s_960.pt) · [ONNX](../models/onnx/full_yolo11s_960.onnx) |
 
 *Latency protocol: **GPU (5090)** reports Ultralytics FP16 pure inference time per frame on an NVIDIA RTX 5090. **CPU ONNX (1080p)** reports local end-to-end median latency (1920×1080 BGR letterbox preprocess + ONNX Runtime FP32 CPU inference, `opset=12`, 25 timed runs after warmup) on **Intel(R) Core(TM) Ultra 9 185H**. ⭐ denotes `full_90_10` weights recommended for deployment.*
 
@@ -108,7 +108,7 @@ All baselines are trained on an NVIDIA RTX 5090 under a unified protocol: full n
 - **Generalization Under Video-Level Shift**: `eval_yolo11s_960` achieves **62.7% Test mAP@50** (**30.9% mAP@50:95**) across 12 unseen coastal videos, trailing its validation score (64.8%) by 2.1 pp. This non-trivial val–test gap highlights genuine scene-level diversity (lighting, shoreline geometry, and camera distance) preserved by video-stratified splitting.
 - **High Discriminability on Salient & Interactive Classes**: Structural landmarks (`Reef Rock`: >92% AP@50) and distinct high-contrast species/postures (`Clawed Lobster (Raised)`, `Clawed Lobster (Front)`, `Langoustine`, `Fish Shadow`) consistently exceed **70% Test AP@50** even at 640 px.
 - **Primary Failure Modes (Small Scale & Pose Confusion)**: Performance degrades sharply on tiny, low-contrast shoreline targets (`Hermit Crab`, `Shrimp`, `Shell`) and scarce pose variants (`Langoustine (Front)`). Downscaling `1920×1080` frames to `640 px` compresses distant targets to <15 px, motivating our ongoing `960 px` and `YOLO11s` evaluation runs.
-- **Full-Data Scaling (`full_90_10`)**: Expanding training coverage from 54 to 70 videos raises validation accuracy to **61.8% mAP@50** (`full_yolov8n_960`), making `full_*` weights recommended for downstream real-time deployment.
+- **Full-Data Scaling (`full_90_10`)**: Expanding training coverage from 54 to 70 videos raises validation accuracy to **66.8% mAP@50** (`full_yolo11s_960`), making `full_*` weights recommended for downstream real-time deployment.
 
 ### Per-Class Evaluation — Best Model (`eval_yolo11s_960` on 12 Unseen Test Videos)
 

@@ -72,6 +72,15 @@
       "pre_ms": 57.0,
       "fps": 0.8,
       "runs": 25
+    },
+    "full_yolo11s_960": {
+      "input_resolution": "1920x1080",
+      "model_imgsz": 960,
+      "e2e_ms": 197.7,
+      "ort_ms": 180.6,
+      "pre_ms": 17.0,
+      "fps": 5.1,
+      "runs": 25
     }
   }
 }
