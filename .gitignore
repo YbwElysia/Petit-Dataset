@@ -22,13 +22,14 @@ exports/
 *.tar.gz
 *.7z
 
-# Model weights & checkpoints (track only curated final weights in models/weights/*.pt)
+# Model weights & checkpoints (track only curated final weights in models/weights/*.pt and models/onnx/*.onnx)
 *.pt
 *.pth
 *.onnx
 *.engine
 *.safetensors
 !models/weights/*.pt
+!models/onnx/*.onnx
 models/pretrained/
 models/weights_4060_25ep_archive/
 models/*/weights/

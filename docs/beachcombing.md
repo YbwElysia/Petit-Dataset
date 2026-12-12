@@ -86,12 +86,12 @@ All baselines are trained on an NVIDIA RTX 5090 under a unified protocol: full n
 
 ### Quantitative Results (`4/8` Completed)
 
-| Model | Split | Arch | Input | Status | Val P / R (%) | Val mAP@50 | Val mAP@50:95 | **Test mAP@50** | **Test mAP@50:95** | Latency (5090) | Weight |
-| --- | --- | --- | ---: | --- | ---: | ---: | ---: | ---: | ---: | ---: | --- |
-| `eval_yolov8n_640` | `eval_70_15_15` | YOLOv8n | 640 | Done (16.6m) | 62.8 / 56.8 | 57.9 | 29.6 | **53.0** | **25.9** | 0.21 ms | [`eval_yolov8n_640.pt`](../models/weights/eval_yolov8n_640.pt) |
-| `eval_yolo11n_640` | `eval_70_15_15` | YOLO11n | 640 | Done (24.6m) | 59.4 / 57.9 | 56.6 | 28.2 | **51.0** | **25.4** | 0.34 ms | [`eval_yolo11n_640.pt`](../models/weights/eval_yolo11n_640.pt) |
-| `full_yolov8n_640` | `full_90_10` | YOLOv8n | 640 | Done (41.7m) | 62.1 / 58.3 | 58.4 | 32.0 | — | — | 0.21 ms | [`full_yolov8n_640.pt`](../models/weights/full_yolov8n_640.pt) |
-| `full_yolo11n_640` | `full_90_10` | YOLO11n | 640 | Done (45.8m) | 65.7 / 58.9 | 60.3 | 31.5 | — | — | 0.42 ms | [`full_yolo11n_640.pt`](../models/weights/full_yolo11n_640.pt) |
+| Model | Split | Arch | Input | Status | Val P / R (%) | Val mAP@50 | Val mAP@50:95 | **Test mAP@50** | **Test mAP@50:95** | Latency (5090) | Weights |
+| --- | --- | --- | ---: | --- | ---: | ---: | ---: | ---: | ---: | ---: | :---: |
+| `eval_yolov8n_640` | `eval_70_15_15` | YOLOv8n | 640 | Done (16.6m) | 62.8 / 56.8 | 57.9 | 29.6 | **53.0** | **25.9** | 0.21 ms | [PT](../models/weights/eval_yolov8n_640.pt) · [ONNX](../models/onnx/eval_yolov8n_640.onnx) |
+| `eval_yolo11n_640` | `eval_70_15_15` | YOLO11n | 640 | Done (24.6m) | 59.4 / 57.9 | 56.6 | 28.2 | **51.0** | **25.4** | 0.34 ms | [PT](../models/weights/eval_yolo11n_640.pt) · [ONNX](../models/onnx/eval_yolo11n_640.onnx) |
+| `full_yolov8n_640` | `full_90_10` | YOLOv8n | 640 | Done (41.7m) | 62.1 / 58.3 | 58.4 | 32.0 | — | — | 0.21 ms | [PT](../models/weights/full_yolov8n_640.pt) · [ONNX](../models/onnx/full_yolov8n_640.onnx) |
+| `full_yolo11n_640` | `full_90_10` | YOLO11n | 640 | Done (45.8m) | 65.7 / 58.9 | 60.3 | 31.5 | — | — | 0.42 ms | [PT](../models/weights/full_yolo11n_640.pt) · [ONNX](../models/onnx/full_yolo11n_640.onnx) |
 | `eval_yolov8n_960` | `eval_70_15_15` | YOLOv8n | 960 | Training / Queued | — | — | — | — | — | — | — |
 | `full_yolov8n_960` | `full_90_10` | YOLOv8n | 960 | Training / Queued | — | — | — | — | — | — | — |
 | `eval_yolo11s_960` | `eval_70_15_15` | YOLO11s | 960 | Training / Queued | — | — | — | — | — | — | — |
@@ -136,3 +136,5 @@ All baselines are trained on an NVIDIA RTX 5090 under a unified protocol: full n
 ```bash
 yolo detect train model=yolov8n.pt data=10fps_dataset/data_eval_70_15_15.yaml imgsz=640 epochs=50 patience=15 cls=1.0 cos_lr=True close_mosaic=10 seed=42
 ```
+
+3. All released `.onnx` weights under `models/onnx/` are exported with `opset=12, simplify=True, nms=False` (input `[1, 3, H, W]`, standard YOLO output `[1, 19, N]`) and verified via ONNX Runtime.

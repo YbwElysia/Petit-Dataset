@@ -32,7 +32,7 @@
 | Package | Hosting | Access Code | Contents |
 | --- | --- | :---: | --- |
 | **PetitBench Archives** | [Baidu Netdisk (PetitBench)](https://pan.baidu.com/s/1lPiyg1o-1QWjj91d4OTQGw?pwd=MaaP) | `MaaP` | `10fps_dataset.tar` (11.14 GB: 38,467 1080p frames + YOLO labels) & `origin-data.tar` (3.47 GB: 78 UID-free 30fps videos) |
-| **Metadata, Splits & Weights** | Synced in this repository | — | Portable `data_*.yaml`, zero-leakage split lists, analysis figures, and trained weights in `models/weights/` |
+| **Metadata, Splits & Weights** | Synced in this repository | — | Portable `data_*.yaml`, zero-leakage split lists, analysis figures, and trained weights (`models/weights/*.pt` & `models/onnx/*.onnx`) |
 
 ## Quick Start
 
@@ -54,7 +54,7 @@ PetitBench/
 ├── assets/                    # Project logo & publication figures
 ├── docs/beachcombing.md       # Dedicated Beachcombing dataset report, charts & benchmarks
 ├── 10fps_dataset/             # Portable YAMLs, metadata.json, split lists (images/labels via Netdisk)
-├── models/                    # RTX 5090 benchmark weights, metrics & evaluation curves
+├── models/                    # RTX 5090 benchmark weights (.pt / .onnx), metrics & evaluation curves
 └── origin-data/               # [Netdisk] 78 UID-free 30fps raw gameplay videos
 ```
 
