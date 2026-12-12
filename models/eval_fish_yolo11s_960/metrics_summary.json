@@ -1,0 +1,35 @@
+{
+  "name": "eval_fish_yolo11s_960",
+  "task": "Single-class Fish Shadow (鱼影) specialist detector",
+  "base_weights": "yolo11s.pt",
+  "gpu": "NVIDIA GeForce RTX 5090",
+  "imgsz": 960,
+  "batch_used": 16,
+  "epochs_configured": 50,
+  "train_minutes": 54.9,
+  "train_sampling": "100% positive fish frames + 2x stratified hard/easy negatives (54 eval_train videos)",
+  "val": {
+    "P": 0.6235,
+    "R": 0.7589,
+    "mAP50": 0.6777,
+    "mAP50_95": 0.2691,
+    "speed_ms": {
+      "preprocess": 0.57,
+      "inference": 2.0,
+      "loss": 0.0,
+      "postprocess": 0.54
+    }
+  },
+  "test": {
+    "P": 0.6662,
+    "R": 0.7237,
+    "mAP50": 0.721,
+    "mAP50_95": 0.4044,
+    "speed_ms": {
+      "preprocess": 0.54,
+      "inference": 1.99,
+      "loss": 0.0,
+      "postprocess": 0.52
+    }
+  }
+}

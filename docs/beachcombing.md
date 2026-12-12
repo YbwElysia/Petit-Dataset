@@ -140,6 +140,15 @@ All baselines are trained on an NVIDIA RTX 5090 under a unified protocol: full n
 
 *Key finding (hyperparameters tuned strictly on `eval_val`, evaluated untouched on 12 unseen `eval_test` videos under uniform square `960×960` inference):* Naive local DIS optical-flow box propagation degrades Test mAP@50 by **−0.79 pp** (notably **−2.34 pp** on `Fish Shadow`) because moving water caustics corrupt local flow vectors and propagated phantom boxes introduce high-confidence false positives. Replacing local patch flow with **global ego-motion DIS flow (`320×180`, +2.8 ms CPU) + causal EMA rescoring** eliminates water-drift degradation and yields consistent gains on small/partially occluded species (`Hermit Crab` +0.94 pp, `Spiny Lobster` +0.70 pp, `Urchin / Sea Pineapple` +0.68 pp, `Clawed Lobster` +0.40 pp; Val mAP@50:95 +0.31 pp, overall Test mAP@50 +0.03 pp), while revealing that inference-only temporal rescoring cannot exceed the single-frame RGB recall ceiling.
 
+### Single-Class Specialist Ablation (`Fish Shadow` on 12 Unseen Test Videos)
+
+| Model | Training Scope | Test P (%) | Test R (%) | **Test AP@50 (%)** | **Test AP@50:95 (%)** | CPU ONNX (1080p) | Weights |
+| --- | --- | ---: | ---: | ---: | ---: | ---: | :---: |
+| `eval_yolo11s_960` | 15-Class Unified (all 23,913 train frames) | 64.7 | **78.1** | 72.0 | 38.5 | 196.7 ms (5.1 fps) | [PT](../models/weights/eval_yolo11s_960.pt) · [ONNX](../models/onnx/eval_yolo11s_960.onnx) |
+| `eval_fish_yolo11s_960` | 1-Class Fish Specialist (2,410 pos + 4,820 hard neg) | **66.6** | 72.4 | **72.1** | **40.4** | 1242.5 ms (0.8 fps) | [PT](../models/weights/eval_fish_yolo11s_960.pt) · [ONNX](../models/onnx/eval_fish_yolo11s_960.onnx) |
+
+*Takeaway: Specializing solely on `Fish Shadow` tightens bounding-box localization (**+1.9 pp AP@50:95**, **+1.9 pp Precision**), while AP@50 remains virtually identical (72.1% vs. 72.0%). Multi-class supervision in the unified model preserves higher Recall (78.1% vs. 72.4%) because explicit `Reef Rock` and `Urchin / Sea Pineapple` labels act as structured hard negatives.*
+
 <details>
 <summary><strong>Per-Class Test AP@50 (%) Comparison Across All Evaluation Models</strong></summary>
 
