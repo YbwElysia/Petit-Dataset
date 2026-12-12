@@ -6,7 +6,7 @@
 
 **A Visual Perception & Temporal Detection Benchmark Suite for *Petit Planet***
 
-[![Benchmark](https://img.shields.io/badge/benchmark-Models%205%2F8-2c5f7c)](docs/beachcombing.md)
+[![Benchmark](https://img.shields.io/badge/benchmark-Models%206%2F8-2c5f7c)](docs/beachcombing.md)
 [![Game](https://img.shields.io/badge/game-Petit%20Planet-d6a24a)](#benchmark-branches)
 [![Scale](https://img.shields.io/badge/beachcombing-78%20Videos%20%7C%2038%2C467%20GT%20Frames-3d8b7d)](docs/beachcombing.md)
 [![Companion](https://img.shields.io/badge/ecosystem-MaaPetit-4c8bf5)](https://github.com/architect9331/MaaPetit)
