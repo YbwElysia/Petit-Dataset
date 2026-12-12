@@ -40,8 +40,8 @@
 ```python
 from ultralytics import YOLO
 
-# Inference with a recommended full-split weight (90% training videos; best for deployment)
-model = YOLO("models/weights/full_yolov8n_960.pt")
+# Inference with our flagship full-split weight (90% training videos; best accuracy for deployment)
+model = YOLO("models/weights/full_yolo11s_960.pt")
 results = model.predict("frame.jpg", imgsz=960, conf=0.25)
 
 # Reproduce training after extracting 10fps_dataset.tar (zero path edits required)

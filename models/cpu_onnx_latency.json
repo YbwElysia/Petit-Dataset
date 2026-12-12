@@ -67,10 +67,10 @@
     "eval_fish_yolo11s_960": {
       "input_resolution": "1920x1080",
       "model_imgsz": 960,
-      "e2e_ms": 1242.5,
-      "ort_ms": 1185.5,
-      "pre_ms": 57.0,
-      "fps": 0.8,
+      "e2e_ms": 204.4,
+      "ort_ms": 185.0,
+      "pre_ms": 19.5,
+      "fps": 4.9,
       "runs": 25
     },
     "full_yolo11s_960": {

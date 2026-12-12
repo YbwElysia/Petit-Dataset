@@ -145,7 +145,7 @@ All baselines are trained on an NVIDIA RTX 5090 under a unified protocol: full n
 | Model | Training Scope | Test P (%) | Test R (%) | **Test AP@50 (%)** | **Test AP@50:95 (%)** | CPU ONNX (1080p) | Weights |
 | --- | --- | ---: | ---: | ---: | ---: | ---: | :---: |
 | `eval_yolo11s_960` | 15-Class Unified (all 23,913 train frames) | 64.7 | **78.1** | 72.0 | 38.5 | 196.7 ms (5.1 fps) | [PT](../models/weights/eval_yolo11s_960.pt) · [ONNX](../models/onnx/eval_yolo11s_960.onnx) |
-| `eval_fish_yolo11s_960` | 1-Class Fish Specialist (2,410 pos + 4,820 hard neg) | **66.6** | 72.4 | **72.1** | **40.4** | 1242.5 ms (0.8 fps) | [PT](../models/weights/eval_fish_yolo11s_960.pt) · [ONNX](../models/onnx/eval_fish_yolo11s_960.onnx) |
+| `eval_fish_yolo11s_960` | 1-Class Fish Specialist (2,410 pos + 4,820 hard neg) | **66.6** | 72.4 | **72.1** | **40.4** | 204.4 ms (4.9 fps) | [PT](../models/weights/eval_fish_yolo11s_960.pt) · [ONNX](../models/onnx/eval_fish_yolo11s_960.onnx) |
 
 *Takeaway: Specializing solely on `Fish Shadow` tightens bounding-box localization (**+1.9 pp AP@50:95**, **+1.9 pp Precision**), while AP@50 remains virtually identical (72.1% vs. 72.0%). Multi-class supervision in the unified model preserves higher Recall (78.1% vs. 72.4%) because explicit `Reef Rock` and `Urchin / Sea Pineapple` labels act as structured hard negatives.*
 
