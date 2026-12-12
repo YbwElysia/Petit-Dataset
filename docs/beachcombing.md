@@ -21,13 +21,21 @@
 
 *Figure 1. Representative 100% ground-truth annotations across nocturnal (a–c) and diurnal (d–f) coastal scenes, illustrating small-object scale, partial occlusion, water glare, and fine-grained posture distinctions (`Clawed Lobster` vs. `Clawed Lobster (Raised)`, `Langoustine` vs. `Langoustine (Front)`). All player UIDs in the lower-right corner have been seamlessly removed.*
 
+### Ground-Truth Temporal Demos (10 fps)
+
+| Night Sequence (`V35` · 5.0 s) | Day Sequence (`V68` · 5.0 s) |
+| :---: | :---: |
+| ![Night GT Demo](../assets/beachcombing/demo_night_gt.gif) | ![Day GT Demo](../assets/beachcombing/demo_day_gt.gif) |
+
+*Continuous 10 fps ground-truth sequences illustrating temporal annotation stability, multi-species coverage, and zero-UID rendering across nocturnal (left) and diurnal (right) gameplay.*
+
 ---
 
 ## 2. Dataset Statistics & Distribution Analysis
 
 ![Class Distribution](../assets/beachcombing/fig_class_distribution.png)
 
-*Figure 2. Per-class instance distribution across all annotated categories ordered left-to-right (broken linear y-axis to preserve scale across `Reef Rock` and marine species). Each class is rendered in a distinct pastel gradient hue; solid bottom segments denote Day instances (39 videos) and hatched top segments denote Night instances (39 videos). `Unknown` (ID 11, reserved slot) has 0 instances.*
+*Figure 2. Per-class instance distribution across all annotated categories ordered left-to-right on a logarithmic scale. Each class is assigned a distinct pastel gradient hue with paired Day (left, solid) and Night (right, hatched) bars; totals (Day + Night) are annotated above each class. `Unknown` (ID 11, reserved slot) has 0 instances.*
 
 ### Key Observations
 
