@@ -1,8 +1,8 @@
 <div align="center">
 
-<img src="assets/logo.svg" alt="PetitBench" width="180" height="180" />
+<img src="assets/logo.svg" alt="MAAPetit-Bench" width="180" height="180" />
 
-# PetitBench
+# MAAPetit-Bench
 
 **A Visual Perception & Temporal Detection Benchmark Suite for *Petit Planet***
 
@@ -18,7 +18,7 @@
 
 ## Overview
 
-**PetitBench** is an open, video-level visual benchmark suite built from real gameplay recordings of *Petit Planet*, designed to evaluate object detection, fine-grained pose recognition, and temporal stability under real in-game lighting and occlusion shifts. All media are irreversibly stripped of player UIDs.
+**MAAPetit-Bench** is an open, video-level visual benchmark suite built from real gameplay recordings of *Petit Planet*, designed to evaluate object detection, fine-grained pose recognition, and temporal stability under real in-game lighting and occlusion shifts. All media are irreversibly stripped of player UIDs.
 
 ## Benchmark Branches
 
@@ -29,17 +29,19 @@
 
 ## Dataset Download
 
-| Package | Hosting | Access Code | Contents |
+| Sub-Dataset | Hosting | Access Code | Archives & Contents |
 | --- | --- | :---: | --- |
-| **PetitBench Archives** | [Baidu Netdisk (PetitBench)](https://pan.baidu.com/s/1lPiyg1o-1QWjj91d4OTQGw?pwd=MaaP) | `MaaP` | `10fps_dataset.tar` (11.14 GB: 38,467 1080p frames + YOLO labels) & `origin-data.tar` (3.47 GB: 78 UID-free 30fps videos) |
-| **Metadata, Splits & Weights** | Synced in this repository | — | Portable `data_*.yaml`, zero-leakage split lists, analysis figures, and trained weights (`models/weights/*.pt` & `models/onnx/*.onnx`) |
+| **Beachcombing** | [Baidu Netdisk](https://pan.baidu.com/s/1lPiyg1o-1QWjj91d4OTQGw?pwd=MaaP) | `MaaP` | `10fps_dataset.tar` (11.14 GB: 38,467 1080p frames + YOLO labels) & `origin-data.tar` (3.47 GB: 78 UID-free 30fps videos) |
+| *Future Sub-Datasets* | TBD | — | *Fishing / Foraging / UI perception (planned)* |
+
+> Portable `data_*.yaml`, zero-leakage split lists, analysis figures, and trained weights (`models/weights/*.pt` & `models/onnx/*.onnx`) are synced directly in this repository.
 
 ## Quick Start
 
 ```python
 from ultralytics import YOLO
 
-# Inference with a released PetitBench weight
+# Inference with a released MAAPetit-Bench weight
 model = YOLO("models/weights/eval_yolov8n_640.pt")
 results = model.predict("frame.jpg", imgsz=640, conf=0.25)
 
@@ -50,7 +52,7 @@ YOLO("yolo11n.pt").train(data="10fps_dataset/data_eval_70_15_15.yaml", epochs=50
 ## Repository Structure
 
 ```text
-PetitBench/
+MAAPetit-Bench/
 ├── assets/                    # Project logo & publication figures
 ├── docs/beachcombing.md       # Dedicated Beachcombing dataset report, charts & benchmarks
 ├── 10fps_dataset/             # Portable YAMLs, metadata.json, split lists (images/labels via Netdisk)

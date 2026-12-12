@@ -1,17 +1,17 @@
-[← Back to PetitBench](../README.md)
+[← Back to MAAPetit-Bench](../README.md)
 
-# PetitBench · Beachcombing
+# MAAPetit-Bench · Beachcombing
 
 > **Task Branch**: Fine-grained marine species & interactive posture detection in coastal *Petit Planet* gameplay.
 
-**PetitBench-Beachcombing** comprises **78 continuous gameplay recordings** (39 Night, 39 Day) sampled at 10 fps into **38,467 1080p frames** with **100% human-verified ground truth** (**79,670 bounding boxes** across 15 standardized class IDs `0–14`). Every frame and source video undergoes irreversible bottom-right player UID erasure. To prevent temporal frame leakage common in video datasets, all benchmark splits are strictly stratified at the **video level**.
+**MAAPetit-Bench (Beachcombing)** comprises **78 continuous gameplay recordings** (39 Night, 39 Day) sampled at 10 fps into **38,467 1080p frames** with **100% human-verified ground truth** (**79,670 bounding boxes** across 15 standardized class IDs `0–14`). Every frame and source video undergoes irreversible bottom-right player UID erasure. To prevent temporal frame leakage common in video datasets, all benchmark splits are strictly stratified at the **video level**.
 
 | Metric | Value |
 | --- | --- |
 | Videos / Resolution | 78 videos (39 Night + 39 Day) · `1920×1080` (`30 fps` raw / `10 fps` annotated) |
 | Annotated Frames | 38,467 frames (22,067 species · 12,128 reef-only · 4,272 empty negatives) |
 | Bounding Boxes / Classes | 79,670 instances · 13 active classes (12 marine species/poses + Reef Rock; 2 reserved slots) |
-| Download | [Baidu Netdisk (PetitBench)](https://pan.baidu.com/s/1lPiyg1o-1QWjj91d4OTQGw?pwd=MaaP) · Access Code: `MaaP` |
+| Download | [Baidu Netdisk (MAAPetit-Bench / Beachcombing)](https://pan.baidu.com/s/1lPiyg1o-1QWjj91d4OTQGw?pwd=MaaP) · Access Code: `MaaP` |
 
 ---
 
@@ -130,7 +130,7 @@ All baselines are trained on an NVIDIA RTX 5090 under a unified protocol: full n
 
 ## 4. Reproducibility
 
-1. Download `10fps_dataset.tar` from [Baidu Netdisk (PetitBench)](https://pan.baidu.com/s/1lPiyg1o-1QWjj91d4OTQGw?pwd=MaaP) (code `MaaP`) and extract into `10fps_dataset/`.
+1. Download `10fps_dataset.tar` from [Baidu Netdisk](https://pan.baidu.com/s/1lPiyg1o-1QWjj91d4OTQGw?pwd=MaaP) (code `MaaP`) and extract into `10fps_dataset/`.
 2. Run Ultralytics directly against the portable relative-path YAML (works identically on Windows, Linux, and Colab):
 
 ```bash
