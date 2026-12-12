@@ -23,7 +23,7 @@
 
 ### Ground-Truth Temporal Demos (10 fps)
 
-| Night Sequence (`V35` · 5.0 s) | Day Sequence (`V68` · 5.0 s) |
+| Night Sequence (`V35` · 5.0 s) | Day Sequence (`V70` · 5.0 s) |
 | :---: | :---: |
 | ![Night GT Demo](../assets/beachcombing/demo_night_gt.gif) | ![Day GT Demo](../assets/beachcombing/demo_day_gt.gif) |
 
