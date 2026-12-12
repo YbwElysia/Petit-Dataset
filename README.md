@@ -1,208 +1,64 @@
 <div align="center">
 
-<img src="assets/logo.svg" alt="Petit Dataset" width="220" height="220" />
+<img src="assets/logo.svg" alt="PetitBench" width="180" height="180" />
 
-# Petit Dataset
+# PetitBench
 
-**简体中文** · English *(Coming Soon)*
+**A Visual Perception & Temporal Detection Benchmark Suite for *Petit Planet***
 
-面向《星布谷地》（Petit Planet）的视觉识别与视频时序标注数据集及基准模型库
+[![Benchmark](https://img.shields.io/badge/benchmark-Models%204%2F8-2c5f7c)](docs/beachcombing.md)
+[![Game](https://img.shields.io/badge/game-Petit%20Planet-d6a24a)](#benchmark-branches)
+[![Scale](https://img.shields.io/badge/beachcombing-78%20Videos%20%7C%2038%2C467%20GT%20Frames-3d8b7d)](docs/beachcombing.md)
+[![Companion](https://img.shields.io/badge/ecosystem-MaaPetit-4c8bf5)](https://github.com/architect9331/MaaPetit)
+[![License](https://img.shields.io/badge/usage-Non--Commercial%20Research-55606b)](#copyright--compliance)
 
-[![状态](https://img.shields.io/badge/status-Models%202%2F8%20%7C%20100%25%20GT-2f7d57)](#路线图)
-[![游戏](https://img.shields.io/badge/game-星布谷地%20Petit%20Planet-d6a24a)](#项目概览)
-[![标注格式](https://img.shields.io/badge/format-YOLO%20%7C%20Label%20Studio-4a9f76)](#类别与标注体系)
-[![数据规模](https://img.shields.io/badge/dataset-78%20Videos%20%7C%2038%2C467%20GT%20Frames-237483)](#项目概览)
-[![关联项目](https://img.shields.io/badge/companion-MaaPetit-4c8bf5)](https://github.com/architect9331/MaaPetit)
-[![用途声明](https://img.shields.io/badge/usage-Non--Commercial%20Research-54665e)](#版权与合规声明)
-
-基于《星布谷地》公测实机录屏构建，包含 **78 段视频（黑夜 39 + 白天 39）**、**38,467 帧 100% 人工复核 Ground Truth**、**79,670 个标注框**（全量右下角 UID 无痕脱敏），并提供严格按视频防泄漏切分的 YOLO 基准模型，与 [MaaPetit](https://github.com/architect9331/MaaPetit) 视觉感知生态对齐。
-
-[数据集下载](#数据集下载petitbench) · [项目概览](#项目概览) · [类别与统计](#类别与标注体系) · [数据集划分](#数据集划分防泄漏) · [模型基准](#yolo-基准模型与评测总表) · [目录结构](#目录结构) · [路线图](#路线图) · [版权与合规](#版权与合规声明)
+[Branches](#benchmark-branches) · [Beachcombing Report](docs/beachcombing.md) · [Download](#dataset-download) · [Quick Start](#quick-start) · [Compliance](#copyright--compliance)
 
 </div>
 
-## 数据集下载（PetitBench）
+## Overview
 
-完整音视频与 38,467 帧 1080p 原图已做右下角玩家 UID 不可逆无痕消除，托管于百度网盘 **PetitBench**：
+**PetitBench** is an open, video-level visual benchmark suite built from real gameplay recordings of *Petit Planet*, designed to evaluate object detection, fine-grained pose recognition, and temporal stability under real in-game lighting and occlusion shifts. All media are irreversibly stripped of player UIDs.
 
-| 资源 | 下载地址 | 提取码 | 说明 |
+## Benchmark Branches
+
+| Branch | Task | Scale | Best Baseline | Details |
+| --- | --- | --- | --- | --- |
+| **Beachcombing** | Fine-grained marine species & posture detection | 78 videos (39N+39D) · 38,467 GT frames · 79,670 boxes · 15 IDs | `eval_yolov8n_640` (53.0% Test mAP@50) | **[Full Report & Charts →](docs/beachcombing.md)** |
+| *Future Branches* | Fishing / Foraging / UI perception | Planned | - | *Contributions welcome* |
+
+## Dataset Download
+
+| Package | Hosting | Access Code | Contents |
 | --- | --- | :---: | --- |
-| **PetitBench 完整数据集** | [百度网盘分享链接](https://pan.baidu.com/s/1lPiyg1o-1QWjj91d4OTQGw?pwd=MaaP) | `MaaP` | 含 `10fps_dataset.tar`（`11.14 GB`，38,467 帧+YOLO 标签+划分配置）与 `origin-data.tar`（`3.47 GB`，78 段 30fps 去 UID 原视频） |
-| **元数据 / 划分清单 / 权重与曲线** | 本仓库直接同步 | - | 含 `classes.txt`、`metadata.json`、便携 `data_*.yaml`、划分 `.txt` 及 RTX 5090 训练权重 `models/weights/*.pt` |
+| **PetitBench Archives** | [Baidu Netdisk (PetitBench)](https://pan.baidu.com/s/1lPiyg1o-1QWjj91d4OTQGw?pwd=MaaP) | `MaaP` | `10fps_dataset.tar` (11.14 GB: 38,467 1080p frames + YOLO labels) & `origin-data.tar` (3.47 GB: 78 UID-free 30fps videos) |
+| **Metadata, Splits & Weights** | Synced in this repository | — | Portable `data_*.yaml`, zero-leakage split lists, analysis figures, and trained weights in `models/weights/` |
 
-## 项目概览
-
-| 项目 | 说明 |
-| --- | --- |
-| **对应游戏** | 《星布谷地》（*Petit Planet*，2026-12-04 公测版本及后续） |
-| **任务类型** | 2D 目标检测（Object Detection）、细粒度姿态区分、视频时序一致性标注 |
-| **数据来源** | 本人公测后正常游玩实机录屏抽帧（无拆包资源、无保密内测画面） |
-| **数据规模** | **78 段视频**（黑夜 39 + 白天 39）、**38,467 帧 100% Ground Truth**（有目标 34,195 帧 + 纯空背景 4,272 帧）、**79,670 个标注框** |
-| **分辨率与帧率** | `1920×1080`，原始录屏 `30fps`（`origin-data/`），标注集 `10fps`（`10fps_dataset/`） |
-| **隐私脱敏** | 全部 38,467 帧图片与 78 段原视频已做右下角玩家 UID 不可逆背景插值消除 |
-| **标注格式** | Label Studio JSON / YOLO TXT（`class_id cx cy w h`，保留 15 类标准 ID `0~14`） |
-| **关联生态** | 对齐 [MaaPetit](https://github.com/architect9331/MaaPetit) 离线视觉检测场景与模型约定 |
-
-## 核心特性
-
-- 🎬 **昼夜 1:1 均衡实机视频序列**：39 段夜晚（`01~39`）+ 39 段白天（`40~78`），覆盖海岸、浅滩、礁岩等真实赶海场景，包含视角旋转、遮挡、UI 叠加与光照变化。
-- 🦞 **细粒度生物与交互姿态拆分**：在区分基础生物种类的同时，对交互敏感目标拆分细粒度状态（`螯龙虾 / 螯龙虾正面 / 螯龙虾举钳`、`海螯虾 / 海螯虾正面`），直接服务实时决策。
-- 🛡️ **人工 GT 零篡改 + 时序零闪烁复核**：以人工 Ground Truth 为基准，逐段完成跨帧轨迹补齐、误检清理、细粒度姿态边界对齐，并通过 `boxed_10fps` 视频回检验收后统一升级为 100% Ground Truth。
-- 📐 **严格按视频隔离防泄漏**：`eval_70_15_15` 与 `full_90_10` 均按整段视频分层划分，杜绝 10fps 相邻帧跨集泄漏，测试指标反映真实跨场景泛化能力。
-- 🔒 **隐私脱敏与分层版权**：全量图片与视频均已无痕消除右下角玩家 UID；Git 仅托管文档、元数据、划分清单、评测曲线与轻量权重，大体积音视频与图像通过网盘分发。
-
-## 类别与标注体系
-
-全量 78 段视频共 **15 个标准类别 ID（`0~14`）**，总计 **79,670 个标注框**（保留 `未知` / `其他` 槽位以与现有代码 ID 100% 兼容）：
-
-| ID | 类别 | 总框数 | 夜晚 (V01~V39) | 白天 (V40~V78) | 标注关注点 |
-| ---: | --- | ---: | ---: | ---: | --- |
-| 0 | `虾` | 2,162 | 915 | 1,247 | 体小色浅，注意浅滩与水波反光小目标连续补齐 |
-| 1 | `蟹` | 5,777 | 3,721 | 2,056 | 区分多品种螃蟹与静止干沙珊瑚/寄居蟹 |
-| 2 | `寄居蟹` | 1,533 | 668 | 865 | 带螺旋壳特征，重点与普通蟹区分 |
-| 3 | `海胆` | 3,988 | 2,294 | 1,694 | 覆盖深紫/暗红海胆与海苹果，注意与鱼影区分 |
-| 4 | `贝壳` | 1,494 | 617 | 877 | 含珠贝/黑贝等半埋静止目标，区分砂石纹理 |
-| 5 | `海螯虾` | 2,128 | 1,342 | 786 | 仅出现于 7 段视频（3夜+4昼），区分螯龙虾特征 |
-| 6 | `海螯虾正面` | 632 | 436 | 196 | 海螯虾正面朝向细粒度状态 |
-| 7 | `螯龙虾` | 1,473 | 981 | 492 | 背/侧身常规姿态，与正面/举钳严格分界 |
-| 8 | `螯龙虾正面` | 1,453 | 1,002 | 451 | 正面朝向但未举钳状态 |
-| 9 | `螯龙虾举钳` | 868 | 583 | 285 | 高举双钳交互姿态，按动作起止帧精准对齐 |
-| 10 | `龙虾` | 3,334 | 1,798 | 1,536 | 含岩缝半探出与长触须目标，紧框包含主体与须 |
-| 11 | `未知` | 0 | 0 | 0 | 预留兼容槽位（0 实例） |
-| 12 | `其他` | 12 | 12 | 0 | 预留兼容槽位（极少量夜晚样本） |
-| 13 | `鱼影` | 3,751 | 1,657 | 2,094 | 浅水/海面游动鱼影，排除树影与岸边海胆误检 |
-| 14 | `礁岩` | 51,065 | 33,647 | 17,418 | 高频场景背景/障碍物（占总框 64.1%） |
-
-## 数据集划分（防泄漏）
-
-两套划分均严格**按整段视频分层**，同时满足：**① 昼夜视频数 1:1 均衡**；**② 全部 13 个活动类（含仅出现在 7 段视频中的 `海螯虾 / 海螯虾正面`）均覆盖 train / val / test**；**③ YAML 采用相对路径，Windows / Linux / Google Colab 解压即用**。
-
-### 评测划分 `eval_70_15_15`（`10fps_dataset/data_eval_70_15_15.yaml`）
-
-| 子集 | 视频数 (夜+昼) | 帧数 (夜+昼) | 帧占比 | 列表文件 |
-| --- | ---: | ---: | ---: | --- |
-| `train` | 54 (27N+27D) | 23,913 (14,253N+9,660D) | 62.2% | `10fps_dataset/eval_train.txt` |
-| `val` | 12 (6N+6D) | 6,350 (4,122N+2,228D) | 16.5% | `10fps_dataset/eval_val.txt` |
-| `test` | 12 (6N+6D) | 8,204 (5,130N+3,074D) | 21.3% | `10fps_dataset/eval_test.txt` |
-
-### 全量上线划分 `full_90_10`（`10fps_dataset/data_full_90_10.yaml`）
-
-| 子集 | 视频数 (夜+昼) | 帧数 (夜+昼) | 帧占比 | 列表文件 |
-| --- | ---: | ---: | ---: | --- |
-| `train` | 70 (35N+35D) | 33,775 (20,535N+13,240D) | 87.8% | `10fps_dataset/full_train.txt` |
-| `val` | 8 (4N+4D) | 4,692 (2,970N+1,722D) | 12.2% | `10fps_dataset/full_val.txt` |
-
-## YOLO 基准模型与评测总表
-
-> **RTX 5090（50 轮）当前进度：`2/8`** · 训练策略：**全量自然分布（保留全部 4,272 纯空背景帧抑误检）+ `cls=1.0`**，`epochs=50, patience=15, cos_lr=True, close_mosaic=10, amp=True, seed=42`。
-
-| 模型名称 | 划分 | 架构 | 输入尺寸 | 状态 | 耗时 | VAL P / R | VAL mAP50 | VAL mAP50-95 | **TEST mAP50** | **TEST mAP50-95** | 5090 推理 | 权重路径 |
-| --- | --- | --- | ---: | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | --- |
-| `eval_yolov8n_640` | `eval_70_15_15` | `yolov8n` | 640 | ✅ 完成 | 16.6m | 0.628 / 0.568 | 0.5788 | 0.2957 | **0.5304** | **0.2590** | 0.21ms | [`models/weights/eval_yolov8n_640.pt`](models/weights/eval_yolov8n_640.pt) |
-| `eval_yolo11n_640` | `eval_70_15_15` | `yolo11n` | 640 | ✅ 完成 | 24.6m | 0.594 / 0.579 | 0.5663 | 0.2817 | **0.5098** | **0.2545** | 0.34ms | [`models/weights/eval_yolo11n_640.pt`](models/weights/eval_yolo11n_640.pt) |
-| `full_yolov8n_640` | `full_90_10` | `yolov8n` | 640 | ⏳ 训练/排队中 | - | - | - | - | - | - | - | - |
-| `full_yolo11n_640` | `full_90_10` | `yolo11n` | 640 | ⏳ 训练/排队中 | - | - | - | - | - | - | - | - |
-| `eval_yolov8n_960` | `eval_70_15_15` | `yolov8n` | 960 | ⏳ 训练/排队中 | - | - | - | - | - | - | - | - |
-| `full_yolov8n_960` | `full_90_10` | `yolov8n` | 960 | ⏳ 训练/排队中 | - | - | - | - | - | - | - | - |
-| `eval_yolo11s_960` | `eval_70_15_15` | `yolo11s` | 960 | ⏳ 训练/排队中 | - | - | - | - | - | - | - | - |
-| `full_yolo11s_960` | `full_90_10` | `yolo11s` | 960 | ⏳ 训练/排队中 | - | - | - | - | - | - | - | - |
-
-### 独立测试集（12 段全新未见视频，8,204 帧）逐类 AP50 对比
-
-| 类别 | `eval_yolov8n_640` | `eval_yolo11n_640` |
-| --- | ---: | ---: |
-| `虾` | 0.3531 | 0.3427 |
-| `蟹` | 0.5342 | 0.5099 |
-| `寄居蟹` | 0.1861 | 0.1911 |
-| `海胆` | 0.5361 | 0.5217 |
-| `贝壳` | 0.3778 | 0.2817 |
-| `海螯虾` | 0.7174 | 0.6931 |
-| `海螯虾正面` | 0.1868 | 0.2413 |
-| `螯龙虾` | 0.1656 | 0.4352 |
-| `螯龙虾正面` | 0.8281 | 0.6832 |
-| `螯龙虾举钳` | 0.8670 | 0.6712 |
-| `龙虾` | 0.5117 | 0.4121 |
-| `鱼影` | 0.7046 | 0.7064 |
-| `礁岩` | 0.9264 | 0.9379 |
-| **Overall mAP50** | **0.5304** | **0.5098** |
-
-### 快速使用示例
+## Quick Start
 
 ```python
 from ultralytics import YOLO
 
-# 1. 直接加载本仓库预训练权重推理
+# Inference with a released PetitBench weight
 model = YOLO("models/weights/eval_yolov8n_640.pt")
 results = model.predict("frame.jpg", imgsz=640, conf=0.25)
 
-# 2. 从百度网盘下载解压 10fps_dataset.tar 后直接复现训练（零路径修改）
+# Reproduce training after extracting 10fps_dataset.tar (zero path edits required)
 YOLO("yolo11n.pt").train(data="10fps_dataset/data_eval_70_15_15.yaml", epochs=50, imgsz=640, cls=1.0)
 ```
 
-## 目录结构
+## Repository Structure
 
 ```text
-Petit-Dataset/
-├── assets/
-│   └── logo.svg                           # 仓库 Logo
-├── origin-data/                           # [网盘分发] 78 段 30fps 去 UID 原视频 (01~39 夜, 40~78 昼)
-├── 10fps_dataset/                         # 规范 YOLO 10fps 数据集
-│   ├── classes.txt                        # 15 类标签定义 (0~14)
-│   ├── metadata.json                      # 全量 78 段视频元数据与逐类统计
-│   ├── data_eval_70_15_15.yaml            # 评测版便携 YAML
-│   ├── eval_train.txt / eval_val.txt / eval_test.txt
-│   ├── data_full_90_10.yaml               # 全量上线版便携 YAML
-│   ├── full_train.txt / full_val.txt
-│   ├── splits/                            # 两套划分详细 JSON 摘要
-│   ├── images/                            # [网盘分发] 38,467 张去 UID 1080p 原图
-│   └── labels/                            # [网盘分发] 38,467 份 YOLO .txt 标注
-├── models/                                # 训练产物与基准指标
-│   ├── all_models_summary_5090.json       # 全模型汇总评测 JSON
-│   ├── weights/                           # 精选最终权重 (<model_name>.pt)
-│   └── <model_name>/                      # 各模型 results.csv / PR 曲线 / 混淆矩阵 / 逐类指标
-├── .gitignore
-└── README.md
+PetitBench/
+├── assets/                    # Project logo & publication figures
+├── docs/beachcombing.md       # Dedicated Beachcombing dataset report, charts & benchmarks
+├── 10fps_dataset/             # Portable YAMLs, metadata.json, split lists (images/labels via Netdisk)
+├── models/                    # RTX 5090 benchmark weights, metrics & evaluation curves
+└── origin-data/               # [Netdisk] 78 UID-free 30fps raw gameplay videos
 ```
 
-## 标注与质检流程
+## Copyright & Compliance
 
-```text
-公测实机录屏（78 段 30fps）
-   │  ① 10fps 抽帧与 Label Studio 人工关键帧 Ground Truth 标注
-   ▼
-多模态时序 GT 对齐复核
-   │  ② 零改动人工 GT，逐帧清理误检、补齐漏检、零闪烁对齐细粒度姿态边界
-   ▼
-boxed_10fps 视频全量回检 & 100% Ground Truth 定稿
-   │  ③ 全量图片与原视频右下角 UID 不可逆无痕消除
-   ▼
-防泄漏按视频分层切分 & RTX 5090 多架构 YOLO 基准训练（对接 MaaPetit）
-```
-
-## 路线图
-
-- [x] 完成仓库初始化与 MaaPetit 风格文档框架搭建
-- [x] 完成 78 组实机视频（39 夜 + 39 昼）人工 Ground Truth 标注
-- [x] 完成全部 78 组视频多模态时序对齐复核、`boxed_10fps` 验收与 100% GT 定稿
-- [x] 完成全部 38,467 帧原图与 78 段 30fps 原视频右下角 UID 不可逆无痕脱敏
-- [x] 补全精确 15 类清单（`classes.txt`）、`metadata.json` 与防泄漏分层划分
-- [x] 上线百度网盘 **PetitBench** 完整数据集打包分发
-- [ ] 完成全部 8 组 YOLO 基准模型（`yolov8n` / `yolo11n` / `yolo11s` @ `640 / 960`）训练与独立测试集评测（当前 `2/8`）
-- [ ] 确定正式开源许可方案（`LICENSE`）
-
-## 生态关联与致谢
-
-- [MaaPetit](https://github.com/architect9331/MaaPetit)：《星布谷地》（Petit Planet）游戏小助手项目，本仓库视觉风格与应用场景与其对齐。
-- [Label Studio](https://labelstud.io/)：数据标注与任务管理平台。
-- [Ultralytics YOLO](https://github.com/ultralytics/ultralytics)：目标检测训练与推理框架。
-
-感谢所有参与实机素材整理、人工标注与复核验收的朋友。
-
-## 版权与合规声明
-
-本项目严格遵循**分层权属与非商用原则**：
-
-1. **原创代码与文档许可（待确认）**：本仓库中由维护者原创编写的脚本、配置文件与标注规范文档，其正式开源协议待后续补充 `LICENSE` 文件后确定（可选与 MaaPetit 对齐的 `AGPL-3.0-only`，或采用 `MIT` + `CC BY-NC-SA 4.0` 分层许可）。
-2. **游戏素材版权归属**：《星布谷地》（*Petit Planet*）游戏画面、角色、生物模型、UI 界面及相关美术与视听资源的著作权均归 **米哈游（miHoYo / HoYoverse）** 所有。本仓库的开源协议（如有）**绝不适用于任何游戏官方素材或游戏画面**。
-3. **数据托管边界**：本仓库默认仅托管元数据、划分清单、评估曲线、文档与轻量训练权重，**不托管游戏解包资源、保密测试内容或大批量原始游戏录屏**。所有相关研究与标注工作仅供个人学习与非商业技术交流使用，严禁用于任何商业用途。
-4. **侵权删除机制（Takedown）**：如权利方认为本仓库中的任何示例或内容存在侵权或不当之处，请通过 GitHub Issue 或联系仓库维护者，我们将在核实后第一时间予以删除处理。
+- **Visual Assets**: All *Petit Planet* gameplay footage, character models, creatures, and UI elements remain the intellectual property of **miHoYo / HoYoverse**. No open-source license applies to official game assets.
+- **Non-Commercial Scope**: Provided strictly for academic research and non-commercial technical exchange, aligned with [MaaPetit](https://github.com/architect9331/MaaPetit). No unpacked assets or confidential test content are included. Rights holders may request immediate takedown via GitHub Issues.

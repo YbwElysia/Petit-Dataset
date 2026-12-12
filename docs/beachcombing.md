@@ -1,0 +1,134 @@
+[← Back to PetitBench](../README.md)
+
+# PetitBench · Beachcombing
+
+> **Task Branch**: Fine-grained marine species & interactive posture detection in coastal *Petit Planet* gameplay.
+
+**PetitBench-Beachcombing** comprises **78 continuous gameplay recordings** (39 Night, 39 Day) sampled at 10 fps into **38,467 1080p frames** with **100% human-verified ground truth** (**79,670 bounding boxes** across 15 standardized class IDs `0–14`). Every frame and source video undergoes irreversible bottom-right player UID erasure. To prevent temporal frame leakage common in video datasets, all benchmark splits are strictly stratified at the **video level**.
+
+| Metric | Value |
+| --- | --- |
+| Videos / Resolution | 78 videos (39 Night + 39 Day) · `1920×1080` (`30 fps` raw / `10 fps` annotated) |
+| Annotated Frames | 38,467 frames (22,067 species · 12,128 reef-only · 4,272 empty negatives) |
+| Bounding Boxes / Classes | 79,670 instances · 13 active classes (12 marine species/poses + Reef Rock; 2 reserved slots) |
+| Download | [Baidu Netdisk (PetitBench)](https://pan.baidu.com/s/1lPiyg1o-1QWjj91d4OTQGw?pwd=MaaP) · Access Code: `MaaP` |
+
+---
+
+## 1. Qualitative Showcase
+
+![Qualitative Showcase](../assets/beachcombing/fig3_qualitative_showcase.jpg)
+
+*Figure 1. Representative 100% ground-truth annotations across nocturnal (a–c) and diurnal (d–f) coastal scenes, illustrating small-object scale, partial occlusion, water glare, and fine-grained posture distinctions (`Clawed Lobster` vs. `Clawed Lobster (Raised)`, `Langoustine` vs. `Langoustine (Front)`). All player UIDs in the lower-right corner have been seamlessly removed.*
+
+---
+
+## 2. Dataset Statistics & Distribution Analysis
+
+![Dataset Statistics](../assets/beachcombing/fig1_dataset_statistics.png)
+
+*Figure 2. (a) Per-class instance counts across the 12 marine species/posture categories stratified by lighting condition (`Reef Rock`, 51,065 boxes / 64.1%, omitted to preserve species scale). (b) Video-level zero-leakage frame distributions for the evaluation (`eval_70_15_15`) and full-training (`full_90_10`) splits. (c) Frame-level scene composition retaining all natural background negatives.*
+
+### Key Observations
+
+- **Background Dominance & Long-Tail Postures**: `Reef Rock` accounts for 64.1% of all boxes (51,065 instances), acting as a dense structural distractor. Among marine species (28,593 boxes), common targets (`Crab`: 5,777; `Sea Urchin`: 3,988; `Fish Shadow`: 3,751) outnumber rare fine-grained states (`Langoustine (Front)`: 632; `Clawed Lobster (Raised)`: 868) by up to **9.1×**.
+- **Diurnal Shift Despite 1:1 Video Balance**: Although video counts are strictly balanced (39 Night / 39 Day), night sequences are longer on average (23,505 vs. 14,962 frames) and exhibit higher `Crab` and `Clawed Lobster` density, whereas daytime recordings contain higher proportions of `Shrimp` (58% day), `Shell` (59% day), `Hermit Crab` (56% day), and `Fish Shadow` (56% day).
+- **Zero-Leakage Stratification & Natural Negatives**: Retaining all 4,272 empty frames (11.1%) and 12,128 reef-only frames (31.5%) reflects realistic shoreline traversal and suppresses false positives on specular water reflections. Both `eval_70_15_15` (`54 / 12 / 12` videos) and `full_90_10` (`70 / 8` videos) guarantee 1:1 night/day video balance and 100% coverage of all 13 active classes (including `Langoustine`, present in only 7 videos) across every subset.
+
+<details>
+<summary><strong>Full 15-Class Taxonomy & Split Breakdown Tables</strong></summary>
+
+#### Class Taxonomy (Mapped 1-to-1 with `10fps_dataset/classes.txt`)
+
+| ID | English Class | Raw Label | Total | Night (V01–39) | Day (V40–78) |
+| ---: | --- | --- | ---: | ---: | ---: |
+| 0 | `Shrimp` | `虾` | 2,162 | 915 | 1,247 |
+| 1 | `Crab` | `蟹` | 5,777 | 3,721 | 2,056 |
+| 2 | `Hermit Crab` | `寄居蟹` | 1,533 | 668 | 865 |
+| 3 | `Sea Urchin` | `海胆` | 3,988 | 2,294 | 1,694 |
+| 4 | `Shell` | `贝壳` | 1,494 | 617 | 877 |
+| 5 | `Langoustine` | `海螯虾` | 2,128 | 1,342 | 786 |
+| 6 | `Langoustine (Front)` | `海螯虾正面` | 632 | 436 | 196 |
+| 7 | `Clawed Lobster` | `螯龙虾` | 1,473 | 981 | 492 |
+| 8 | `Clawed Lobster (Front)` | `螯龙虾正面` | 1,453 | 1,002 | 451 |
+| 9 | `Clawed Lobster (Raised)` | `螯龙虾举钳` | 868 | 583 | 285 |
+| 10 | `Spiny Lobster` | `龙虾` | 3,334 | 1,798 | 1,536 |
+| 11 | `Unknown` | `未知` | 0 | 0 | 0 |
+| 12 | `Other` | `其他` | 12 | 12 | 0 |
+| 13 | `Fish Shadow` | `鱼影` | 3,751 | 1,657 | 2,094 |
+| 14 | `Reef Rock` | `礁岩` | 51,065 | 33,647 | 17,418 |
+
+#### Zero-Leakage Video Splits
+
+| Split | Subset | Videos (N+D) | Frames (N+D) | Share | List File |
+| --- | --- | ---: | ---: | ---: | --- |
+| `eval_70_15_15` | `train` | 54 (27N+27D) | 23,913 (14,253N+9,660D) | 62.2% | `10fps_dataset/eval_train.txt` |
+| `eval_70_15_15` | `val` | 12 (6N+6D) | 6,350 (4,122N+2,228D) | 16.5% | `10fps_dataset/eval_val.txt` |
+| `eval_70_15_15` | `test` | 12 (6N+6D) | 8,204 (5,130N+3,074D) | 21.3% | `10fps_dataset/eval_test.txt` |
+| `full_90_10` | `train` | 70 (35N+35D) | 33,775 (20,535N+13,240D) | 87.8% | `10fps_dataset/full_train.txt` |
+| `full_90_10` | `val` | 8 (4N+4D) | 4,692 (2,970N+1,722D) | 12.2% | `10fps_dataset/full_val.txt` |
+
+</details>
+
+---
+
+## 3. Detection Benchmark & Error Analysis
+
+All baselines are trained on an NVIDIA RTX 5090 under a unified protocol: full natural frame distribution (all empty negatives retained), `cls=1.0`, `epochs=50`, `patience=15`, `cos_lr=True`, `close_mosaic=10`, `amp=True`, `seed=42`.
+
+![Benchmark Overview](../assets/beachcombing/fig2_benchmark.png)
+
+*Figure 3. (a) Validation and unseen-video test mAP (%) across completed architectures and splits (4/8 completed). (b) Per-class Test AP@50 (%) of the strongest evaluation model on 12 unseen test videos (8,204 frames).*
+
+### Quantitative Results (`4/8` Completed)
+
+| Model | Split | Arch | Input | Status | Val P / R (%) | Val mAP@50 | Val mAP@50:95 | **Test mAP@50** | **Test mAP@50:95** | Latency (5090) | Weight |
+| --- | --- | --- | ---: | --- | ---: | ---: | ---: | ---: | ---: | ---: | --- |
+| `eval_yolov8n_640` | `eval_70_15_15` | YOLOv8n | 640 | Done (16.6m) | 62.8 / 56.8 | 57.9 | 29.6 | **53.0** | **25.9** | 0.21 ms | [`eval_yolov8n_640.pt`](../models/weights/eval_yolov8n_640.pt) |
+| `eval_yolo11n_640` | `eval_70_15_15` | YOLO11n | 640 | Done (24.6m) | 59.4 / 57.9 | 56.6 | 28.2 | **51.0** | **25.4** | 0.34 ms | [`eval_yolo11n_640.pt`](../models/weights/eval_yolo11n_640.pt) |
+| `full_yolov8n_640` | `full_90_10` | YOLOv8n | 640 | Done (41.7m) | 62.1 / 58.3 | 58.4 | 32.0 | — | — | 0.21 ms | [`full_yolov8n_640.pt`](../models/weights/full_yolov8n_640.pt) |
+| `full_yolo11n_640` | `full_90_10` | YOLO11n | 640 | Done (45.8m) | 65.7 / 58.9 | 60.3 | 31.5 | — | — | 0.42 ms | [`full_yolo11n_640.pt`](../models/weights/full_yolo11n_640.pt) |
+| `eval_yolov8n_960` | `eval_70_15_15` | YOLOv8n | 960 | Training / Queued | — | — | — | — | — | — | — |
+| `full_yolov8n_960` | `full_90_10` | YOLOv8n | 960 | Training / Queued | — | — | — | — | — | — | — |
+| `eval_yolo11s_960` | `eval_70_15_15` | YOLO11s | 960 | Training / Queued | — | — | — | — | — | — | — |
+| `full_yolo11s_960` | `full_90_10` | YOLO11s | 960 | Training / Queued | — | — | — | — | — | — | — |
+
+### Benchmark Analysis
+
+- **Generalization Under Video-Level Shift**: `eval_yolov8n_640` achieves **53.0% Test mAP@50** (**25.9% mAP@50:95**) across 12 unseen coastal videos, trailing its validation score (57.9%) by 4.8 pp. This non-trivial val–test gap highlights genuine scene-level diversity (lighting, shoreline geometry, and camera distance) preserved by video-stratified splitting.
+- **High Discriminability on Salient & Interactive Classes**: Structural landmarks (`Reef Rock`: >92% AP@50) and distinct high-contrast species/postures (`Clawed Lobster (Raised)`, `Clawed Lobster (Front)`, `Langoustine`, `Fish Shadow`) consistently exceed **70% Test AP@50** even at 640 px.
+- **Primary Failure Modes (Small Scale & Pose Confusion)**: Performance degrades sharply on tiny, low-contrast shoreline targets (`Hermit Crab`, `Shrimp`, `Shell`) and scarce pose variants (`Langoustine (Front)`). Downscaling `1920×1080` frames to `640 px` compresses distant targets to <15 px, motivating our ongoing `960 px` and `YOLO11s` evaluation runs.
+- **Full-Data Scaling (`full_90_10`)**: Expanding training coverage from 54 to 70 videos raises validation accuracy to **60.3% mAP@50** (`full_yolo11n_640`), making `full_*` weights recommended for downstream real-time deployment.
+
+<details>
+<summary><strong>Per-Class Test AP@50 (%) Comparison Across Evaluation Models</strong></summary>
+
+| Class | `eval_yolov8n_640` | `eval_yolo11n_640` |
+| --- | ---: | ---: |
+| `Shrimp` | 35.3 | 34.3 |
+| `Crab` | 53.4 | 51.0 |
+| `Hermit Crab` | 18.6 | 19.1 |
+| `Sea Urchin` | 53.6 | 52.2 |
+| `Shell` | 37.8 | 28.2 |
+| `Langoustine` | 71.7 | 69.3 |
+| `Langoustine (Front)` | 18.7 | 24.1 |
+| `Clawed Lobster` | 16.6 | 43.5 |
+| `Clawed Lobster (Front)` | 82.8 | 68.3 |
+| `Clawed Lobster (Raised)` | 86.7 | 67.1 |
+| `Spiny Lobster` | 51.2 | 41.2 |
+| `Fish Shadow` | 70.5 | 70.6 |
+| `Reef Rock` | 92.6 | 93.8 |
+| **Overall mAP@50** | **53.0** | **51.0** |
+
+</details>
+
+---
+
+## 4. Reproducibility
+
+1. Download `10fps_dataset.tar` from [Baidu Netdisk (PetitBench)](https://pan.baidu.com/s/1lPiyg1o-1QWjj91d4OTQGw?pwd=MaaP) (code `MaaP`) and extract into `10fps_dataset/`.
+2. Run Ultralytics directly against the portable relative-path YAML (works identically on Windows, Linux, and Colab):
+
+```bash
+yolo detect train model=yolov8n.pt data=10fps_dataset/data_eval_70_15_15.yaml imgsz=640 epochs=50 patience=15 cls=1.0 cos_lr=True close_mosaic=10 seed=42
+```
