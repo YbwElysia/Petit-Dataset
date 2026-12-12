@@ -40,9 +40,9 @@
 ```python
 from ultralytics import YOLO
 
-# Inference with a released MAAPetit-Bench weight
-model = YOLO("models/weights/eval_yolov8n_640.pt")
-results = model.predict("frame.jpg", imgsz=640, conf=0.25)
+# Inference with a recommended full-split weight (90% training videos; best for deployment)
+model = YOLO("models/weights/full_yolov8n_960.pt")
+results = model.predict("frame.jpg", imgsz=960, conf=0.25)
 
 # Reproduce training after extracting 10fps_dataset.tar (zero path edits required)
 YOLO("yolo11n.pt").train(data="10fps_dataset/data_eval_70_15_15.yaml", epochs=50, imgsz=640, cls=1.0)

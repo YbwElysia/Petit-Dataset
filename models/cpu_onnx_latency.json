@@ -1,0 +1,59 @@
+{
+  "cpu": "Intel(R) Core(TM) Ultra 9 185H",
+  "models": {
+    "eval_yolov8n_640": {
+      "input_resolution": "1920x1080",
+      "model_imgsz": 640,
+      "e2e_ms": 32.1,
+      "ort_ms": 25.5,
+      "pre_ms": 6.6,
+      "fps": 31.2,
+      "runs": 25
+    },
+    "eval_yolo11n_640": {
+      "input_resolution": "1920x1080",
+      "model_imgsz": 640,
+      "e2e_ms": 28.1,
+      "ort_ms": 21.2,
+      "pre_ms": 6.9,
+      "fps": 35.5,
+      "runs": 25
+    },
+    "full_yolov8n_640": {
+      "input_resolution": "1920x1080",
+      "model_imgsz": 640,
+      "e2e_ms": 37.9,
+      "ort_ms": 29.2,
+      "pre_ms": 8.7,
+      "fps": 26.4,
+      "runs": 25
+    },
+    "full_yolo11n_640": {
+      "input_resolution": "1920x1080",
+      "model_imgsz": 640,
+      "e2e_ms": 31.9,
+      "ort_ms": 25.0,
+      "pre_ms": 7.0,
+      "fps": 31.3,
+      "runs": 25
+    },
+    "eval_yolov8n_960": {
+      "input_resolution": "1920x1080",
+      "model_imgsz": 960,
+      "e2e_ms": 68.6,
+      "ort_ms": 53.6,
+      "pre_ms": 15.0,
+      "fps": 14.6,
+      "runs": 25
+    },
+    "full_yolov8n_960": {
+      "input_resolution": "1920x1080",
+      "model_imgsz": 960,
+      "e2e_ms": 74.5,
+      "ort_ms": 60.3,
+      "pre_ms": 14.2,
+      "fps": 13.4,
+      "runs": 25
+    }
+  }
+}

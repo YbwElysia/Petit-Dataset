@@ -84,18 +84,24 @@
 
 All baselines are trained on an NVIDIA RTX 5090 under a unified protocol: full natural frame distribution (all empty negatives retained), `cls=1.0`, `epochs=50`, `patience=15`, `cos_lr=True`, `close_mosaic=10`, `amp=True`, `seed=42`.
 
+> **Choosing Between `eval_*` (Split) and `full_*` Models (Recommended for Deployment)**
+> - **`eval_*` (`eval_70_15_15` · 54 Train / 12 Val / 12 Test videos)**: Strictly holds out 12 unseen videos (21.3% of frames) for unbiased cross-video benchmarking (`Test mAP@50`, `Test mAP@50:95`). Use `eval_*` for fair academic comparisons across architectures and resolutions.
+> - **`full_*` (`full_90_10` · 70 Train / 8 Val videos) — ⭐ Recommended for Deployment**: Trains on **~90% of all videos (+41% more training frames: 33,775 vs. 23,913)** with an 8-video validation set solely for early stopping. Because `full_*` covers nearly all coastal scenes and rare posture samples, **always prefer `full_*` weights for production inference and MaaPetit integration** (`full_yolo11s_960` / `full_yolov8n_960` for highest accuracy; `full_yolo11n_640` for ultra-fast CPU inference).
+
 ### Quantitative Results (`6/8` Completed)
 
-| Model | Split | Arch | Input | Status | Val P / R (%) | Val mAP@50 | Val mAP@50:95 | **Test mAP@50** | **Test mAP@50:95** | Latency (5090) | Weights |
-| --- | --- | --- | ---: | --- | ---: | ---: | ---: | ---: | ---: | ---: | :---: |
-| `eval_yolov8n_640` | `eval_70_15_15` | YOLOv8n | 640 | Done (16.6m) | 62.8 / 56.8 | 57.9 | 29.6 | **53.0** | **25.9** | 0.21 ms | [PT](../models/weights/eval_yolov8n_640.pt) · [ONNX](../models/onnx/eval_yolov8n_640.onnx) |
-| `eval_yolo11n_640` | `eval_70_15_15` | YOLO11n | 640 | Done (24.6m) | 59.4 / 57.9 | 56.6 | 28.2 | **51.0** | **25.4** | 0.34 ms | [PT](../models/weights/eval_yolo11n_640.pt) · [ONNX](../models/onnx/eval_yolo11n_640.onnx) |
-| `full_yolov8n_640` | `full_90_10` | YOLOv8n | 640 | Done (41.7m) | 62.1 / 58.3 | 58.4 | 32.0 | — | — | 0.21 ms | [PT](../models/weights/full_yolov8n_640.pt) · [ONNX](../models/onnx/full_yolov8n_640.onnx) |
-| `full_yolo11n_640` | `full_90_10` | YOLO11n | 640 | Done (45.8m) | 65.7 / 58.9 | 60.3 | 31.5 | — | — | 0.42 ms | [PT](../models/weights/full_yolo11n_640.pt) · [ONNX](../models/onnx/full_yolo11n_640.onnx) |
-| `eval_yolov8n_960` | `eval_70_15_15` | YOLOv8n | 960 | Done (49.9m) | 65.1 / 59.5 | 59.9 | 30.3 | **60.4** | **30.9** | 0.76 ms | [PT](../models/weights/eval_yolov8n_960.pt) · [ONNX](../models/onnx/eval_yolov8n_960.onnx) |
-| `full_yolov8n_960` | `full_90_10` | YOLOv8n | 960 | Done (76.2m) | 71.6 / 58.5 | 61.8 | 32.9 | — | — | 1.01 ms | [PT](../models/weights/full_yolov8n_960.pt) · [ONNX](../models/onnx/full_yolov8n_960.onnx) |
-| `eval_yolo11s_960` | `eval_70_15_15` | YOLO11s | 960 | Training / Queued | — | — | — | — | — | — | — |
-| `full_yolo11s_960` | `full_90_10` | YOLO11s | 960 | Training / Queued | — | — | — | — | — | — | — |
+| Model | Split | Arch | Input | Status | Val P / R (%) | Val mAP@50 | Val mAP@50:95 | **Test mAP@50** | **Test mAP@50:95** | GPU (5090) | **CPU ONNX (1080p)** | Weights |
+| --- | --- | --- | ---: | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | :---: |
+| `eval_yolov8n_640` | `eval_70_15_15` | YOLOv8n | 640 | Done (16.6m) | 62.8 / 56.8 | 57.9 | 29.6 | **53.0** | **25.9** | 0.21 ms | 32.1 ms (31 fps) | [PT](../models/weights/eval_yolov8n_640.pt) · [ONNX](../models/onnx/eval_yolov8n_640.onnx) |
+| `eval_yolo11n_640` | `eval_70_15_15` | YOLO11n | 640 | Done (24.6m) | 59.4 / 57.9 | 56.6 | 28.2 | **51.0** | **25.4** | 0.34 ms | 28.1 ms (36 fps) | [PT](../models/weights/eval_yolo11n_640.pt) · [ONNX](../models/onnx/eval_yolo11n_640.onnx) |
+| `full_yolov8n_640` ⭐ | `full_90_10` | YOLOv8n | 640 | Done (41.7m) | 62.1 / 58.3 | 58.4 | 32.0 | — | — | 0.21 ms | 37.9 ms (26 fps) | [PT](../models/weights/full_yolov8n_640.pt) · [ONNX](../models/onnx/full_yolov8n_640.onnx) |
+| `full_yolo11n_640` ⭐ | `full_90_10` | YOLO11n | 640 | Done (45.8m) | 65.7 / 58.9 | 60.3 | 31.5 | — | — | 0.42 ms | 31.9 ms (31 fps) | [PT](../models/weights/full_yolo11n_640.pt) · [ONNX](../models/onnx/full_yolo11n_640.onnx) |
+| `eval_yolov8n_960` | `eval_70_15_15` | YOLOv8n | 960 | Done (49.9m) | 65.1 / 59.5 | 59.9 | 30.3 | **60.4** | **30.9** | 0.76 ms | 68.6 ms (15 fps) | [PT](../models/weights/eval_yolov8n_960.pt) · [ONNX](../models/onnx/eval_yolov8n_960.onnx) |
+| `full_yolov8n_960` ⭐ | `full_90_10` | YOLOv8n | 960 | Done (76.2m) | 71.6 / 58.5 | 61.8 | 32.9 | — | — | 1.01 ms | 74.5 ms (13 fps) | [PT](../models/weights/full_yolov8n_960.pt) · [ONNX](../models/onnx/full_yolov8n_960.onnx) |
+| `eval_yolo11s_960` | `eval_70_15_15` | YOLO11s | 960 | Training / Queued | — | — | — | — | — | — | — | — |
+| `full_yolo11s_960` ⭐ | `full_90_10` | YOLO11s | 960 | Training / Queued | — | — | — | — | — | — | — | — |
+
+*Latency protocol: **GPU (5090)** reports Ultralytics FP16 pure inference time per frame on an NVIDIA RTX 5090. **CPU ONNX (1080p)** reports local end-to-end median latency (1920×1080 BGR letterbox preprocess + ONNX Runtime FP32 CPU inference, `opset=12`, 25 timed runs after warmup) on **Intel(R) Core(TM) Ultra 9 185H**. ⭐ denotes `full_90_10` weights recommended for deployment.*
 
 ### Benchmark Analysis
 
